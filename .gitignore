@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.expo/
+coverage/
+playwright-report/
+test-results/
+*.tgz
+*.tsbuildinfo
+.DS_Store
+apps/example/ios/
+apps/example/android/

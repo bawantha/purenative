@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npx expo install --check
+        working-directory: apps/example
+      - run: npm run demo:export
+        env:
+          CI: '1'
+          EXPO_NO_TELEMETRY: '1'
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+        env:
+          CI: '1'
+          EXPO_NO_TELEMETRY: '1'
