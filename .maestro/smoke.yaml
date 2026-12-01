@@ -60,7 +60,11 @@ appId: com.bawantha.purenative.example
 - tapOn: Counter demo
 - assertVisible: PureNative
 - tapOn: Increase
-- assertVisible: '1'
+- assertVisible:
+    id: count
+    text: 'Count: 1'
 - tapOn: Reset
-- assertVisible: '0'
+- assertVisible:
+    id: count
+    text: 'Count: 0'
 - takeScreenshot: counter

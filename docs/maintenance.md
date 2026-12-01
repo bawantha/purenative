@@ -50,3 +50,21 @@ The GitHub `Prepare or publish npm release` workflow reruns web/package checks a
 For a new npm package, the owning npm account must bootstrap the first publication if trusted publishing cannot be configured before the package exists. Once it exists, configure `bawantha/purenative`, workflow `release.yml`, environment `npm` in the package's trusted publisher settings. Actual account ownership and authentication are external prerequisites.
 
 Stable-release manual checks are versioned in `releases/readiness.json`. An unchecked gate is a real outstanding requirement; CI and an AI-generated implementation do not silently approve it.
+
+## Ongoing ownership and scheduler health
+
+Automation reduces routine work; it does not replace a maintainer. GitHub can [disable scheduled workflows in public repositories after 60 days without repository activity](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows). Dependabot can [pause updates when its pull requests remain untouched for 90 days](https://docs.github.com/en/code-security/reference/supply-chain-security/troubleshoot-dependabot/dependabot-updates-stopped).
+
+The owner or a named backup should review failed runs, update PRs and workflow health at least monthly. If the project will be unattended for months, use an independently hosted health monitor for missing runs and agree who will respond. No independent monitor or backup maintainer is configured yet. The weekly workflows do not guarantee indefinite unattended operation, framework feature parity or automatic npm releases.
+
+Dependabot security updates and vulnerability alerts are enabled at repository level. Secret scanning and push protection are enabled. Dependency and security fixes still require review; automatic merges are disabled.
+
+## First trusted release
+
+The repository's release workflow and reviewed `npm` environment are configured. The npm-side association needs an existing package, publisher access and two-factor authentication. Configure it when the next version is ready to publish:
+
+```sh
+npm trust github purenative --repo bawantha/purenative --file release.yml --env npm --allow-publish
+```
+
+A new association must complete its first successful publication within two days or it expires; see [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/). Create it alongside that release, then validate the actual CI publication. A dry run does not establish that the publisher works. The first package upload can use authenticated local publication; this repository does not claim a validated trusted publisher before that integration has actually published.

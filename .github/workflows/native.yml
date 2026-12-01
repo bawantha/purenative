@@ -93,7 +93,8 @@ jobs:
       - name: Identify Xcode cache
         id: ios_cache_key
         run: echo "xcode=$(xcodebuild -version | shasum -a 256 | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
+        id: ios_cache
         with:
           path: |
             ~/Library/Caches/CocoaPods
@@ -112,13 +113,26 @@ jobs:
         env:
           CI: '1'
           EXPO_NO_TELEMETRY: '1'
+      - name: Save completed iOS build cache
+        if: steps.ios_cache.outputs.cache-hit != 'true'
+        timeout-minutes: 3
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/Library/Caches/CocoaPods
+            ~/Library/Developer/Xcode/DerivedData/PureNativeTasks-*
+            apps/example/ios/Pods
+          key: ${{ steps.ios_cache.outputs.cache-primary-key }}
       - name: Save iOS simulator application
         run: |
           mkdir -p work/native
           application_path=$(xcrun simctl get_app_container "$PURENATIVE_SIMULATOR_ID" com.bawantha.purenative.example app)
           ditto -c -k --sequesterRsrc --keepParent "$application_path" work/native/ios-simulator-app.zip
       - run: bash scripts/install-maestro.sh
-      - run: |
+      - name: Check iOS interactions
+        timeout-minutes: 12
+        run: |
           mkdir -p work/native
           work/tooling/maestro/bin/maestro --device "$PURENATIVE_SIMULATOR_ID" test .maestro/smoke.yaml --format junit --output work/native/ios.xml --test-output-dir work/native/ios-flow
       - uses: actions/upload-artifact@v4

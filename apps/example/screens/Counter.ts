@@ -1,6 +1,5 @@
-import { createElement, useState } from 'react';
+import { useState } from 'react';
 import type { ReactElement } from 'react';
-import { StatusBar } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Box, Button, Column, Row, Text } from 'purenative';
 
@@ -18,7 +17,6 @@ export default function Counter(): ReactElement {
   const insets = useSafeAreaInsets();
 
   return Column([
-    createElement(StatusBar, { barStyle: 'dark-content' }),
     Column([
       Text('PureNative')
         .fontSize(32)

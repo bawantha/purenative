@@ -17,7 +17,8 @@ Candidate: **0.2.0-rc.1**. Local environment: macOS, Node 24.21.0 and npm 11.19.
 | Workflow syntax | Passed | actionlint 1.7.12; native and release execution evidence is separate |
 | Native Android release app | Passed locally | arm64 release APK built after native project regeneration, installed on the Pixel 10 emulator; shared flow including creation/status/deletion persistence across app restarts passed |
 | Native Android CI | Passed on the initial candidate; latest revision running | Linux x86_64 release APK and shared Maestro flow; initial evidence in run 46555464655 |
-| Native iOS CI | Release app built; interaction checks found issues | Earlier keyboard-dismiss step failed; a revised run saved a title missing its final character. Header updates were reduced and exact field assertions added; the complete rerun remains required |
+| Native iOS release application | Passed locally using the CI-built release app | iPhone 17 Pro simulator, iOS 26.5; full task, restart, theme and counter flow passed after matching the counter accessibility label |
+| Native iOS CI | Task flows passed; final selector corrected, rerun pending | Run 46563973318 passed exact input and task/theme persistence; its counter assertion searched for visible text instead of the native accessibility label. Screenshot showed the correct count; the corrected full flow passed locally |
 | Physical-device / VoiceOver / TalkBack / large-font / RTL acceptance | Outstanding | Versioned manual gates in `releases/readiness.json` |
 
 The Tasks story exercises real persisted data and native navigation: validate input → save locally → reload → open details → complete → cancel deletion → confirm deletion → reload again. Theme preferences survive reload. Invalid/future-schema data is not overwritten until the user explicitly resets it. Failed writes preserve the previous document, concurrent operations are serialized, and the writer respects the same task limit as the reader.
@@ -28,7 +29,7 @@ Screenshots from the successful browser run were opened and inspected for labels
 - [Tasks, mobile browser](images/tasks-mobile.png)
 - [Settings, dark mobile browser](images/settings-dark-mobile.png)
 
-The Android form now includes a header Save action above the keyboard and validation beside its title field. Local native captures were inspected for the [form](images/new-task-android.png), [task list](images/tasks-android.png) and [details](images/task-details-android.png); native logs and screenshots remain separate from browser evidence.
+The Android form now includes a header Save action above the keyboard and validation beside its title field. Local native captures were inspected for the [form](images/new-task-android.png), [task list](images/tasks-android.png) and [details](images/task-details-android.png); native logs and screenshots remain separate from browser evidence. The CI-built iOS release app was also installed locally; its [task list](images/tasks-ios.png), [form](images/new-task-ios.png) and [dark settings](images/settings-dark-ios.png) were inspected. A counter-screen status-bar override was removed after inspection found dark status text over the dark navigation header.
 
 ## Construction benchmark
 
