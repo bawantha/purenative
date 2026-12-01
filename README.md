@@ -6,6 +6,8 @@ An experimental React Native syntax layer with typed, immutable element builders
 
 This is a small **0.1.0 MVP**, licensed under MIT, with source available on [GitHub](https://github.com/bawantha/purenative). The npm package has not been released. Both the workspace and library package are marked `private: true` to prevent accidental npm publication. **“PureNative” and `purenative` are provisional: npm ownership, trademarks, domains and social handles have not been checked or reserved.** Resolve naming before removing the npm publication guard.
 
+The production direction is a stable, JSX-free TypeScript interface that preserves React Native behavior. React owns components and state; React Native owns layout and native interaction. Compose, SwiftUI and Flutter inform feature proposals. Their releases do not automatically change PureNative semantics. See the [production roadmap](docs/roadmap.md) for planned work and maintenance policy; the production milestones are not complete yet.
+
 ```ts
 import { useState } from 'react';
 import { Column, Text, Button } from 'purenative';

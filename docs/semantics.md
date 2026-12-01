@@ -2,6 +2,8 @@
 
 PureNative builds immutable descriptions, then uses React `createElement` to emit `View`, native `Text` or `Pressable` elements. There is no custom renderer, hook dispatcher, compiler, native module or component function invocation. A user component returns a React element by calling `.render()` on its root description. Description construction never runs child component functions.
 
+The accepted production direction is to preserve React Native behavior through a cleaner TypeScript interface. Native style merging remains the modifier contract. Separate layout regions use explicit containers. Feature proposals inspired by Compose, SwiftUI or Flutter must fit that contract; matching those frameworks' ordered modifier or layout behavior is outside this direction. See the [production roadmap](roadmap.md).
+
 React continues to own hook state, scheduling, context, effects and cleanup. Keeping component types and keys stable preserves their identity across description reconstruction. `toReact` recursively converts builders and arrays while returning existing React elements by reference. Context providers, third-party components, `memo` and ref-capable components use ordinary `createElement` interoperability.
 
 ## Identity and children
