@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('counter works in an actual Expo web bundle', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/counter');
   await expect(page.getByRole('heading', { name: 'PureNative' })).toBeVisible();
   const count = page.getByTestId('count');
   const decrease = page.getByRole('button', { name: 'Decrease', exact: true });

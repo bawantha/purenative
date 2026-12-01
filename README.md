@@ -2,38 +2,29 @@
 
 **Native UI. Pure TypeScript. Zero JSX.**
 
-An experimental React Native syntax layer with typed, immutable element builders. Write ordinary `.ts` files and let React Native do the rendering. No custom compiler, Babel plugin, additional native bridge or stylesheet is required by the library.
+A typed, immutable fluent interface for React Native. React owns components, hooks and lifecycle; React Native owns layout and native interaction. Consumers write ordinary `.ts` files with no custom compiler or additional native bridge from core.
 
-This is a small **0.1.0 MVP**, licensed under MIT, with source available on [GitHub](https://github.com/bawantha/purenative). The npm package has not been released. Both the workspace and library package are marked `private: true` to prevent accidental npm publication. **“PureNative” and `purenative` are provisional: npm ownership, trademarks, domains and social handles have not been checked or reserved.** Resolve naming before removing the npm publication guard.
+**Current version: 0.2.0-rc.1, a release candidate.** Source is public on [GitHub](https://github.com/bawantha/purenative). The npm package is not yet published. Stable-release requirements, including physical-device and assistive-technology checks, remain in [releases/readiness.json](releases/readiness.json). This repository does not claim that green browser tests alone establish native production readiness.
 
-The production direction is a stable, JSX-free TypeScript interface that preserves React Native behavior. React owns components and state; React Native owns layout and native interaction. Compose, SwiftUI and Flutter inform feature proposals. Their releases do not automatically change PureNative semantics. See the [production roadmap](docs/roadmap.md) for planned work and maintenance policy; the production milestones are not complete yet.
+“PureNative” and `purenative` remain provisional. A public npm lookup found no package on 1 December 2026, but that does not reserve the name or establish ownership or trademark clearance. The workspace and core remain `private: true`; release tooling changes only a staged package manifest after the appropriate checks.
 
 ```ts
 import { useState } from 'react';
 import { Column, Text, Button } from 'purenative';
 
-export default function App() {
+export default function Counter() {
   const [count, setCount] = useState(0);
-
   return Column([
     Text(`Count: ${count}`).fontSize(32).bold(),
-    Button('Increment', () => setCount(value => value + 1))
-      .background('#2563EB')
-      .color('white')
-      .cornerRadius(12)
-      .padding(16),
-  ])
-    .fillMaxSize()
-    .padding(24)
-    .spacing(16)
-    .center()
-    .render();
+    Button('Increase', () => setCount(value => value + 1))
+      .padding(16).background('#176A4C').color('white').cornerRadius(12),
+  ]).fillMaxSize().padding(24).spacing(16).center().render();
 }
 ```
 
-## Run locally
+## Run the application
 
-Use Node **24.15+** (or a version satisfying the root `engines` field) and npm. Dependencies and their compatible Expo versions are recorded in `package-lock.json`.
+Use Node 24.15+ or another version satisfying the root `engines` field, and npm.
 
 ```sh
 git clone https://github.com/bawantha/purenative.git
@@ -43,122 +34,102 @@ npm run check
 npm run demo
 ```
 
-From Expo's terminal menu, open iOS, Android or web. A compatible Expo Go app, simulator or emulator is required for native preview. This example uses **Expo SDK 58**, **React Native 0.88.1** and **React 19.3.0**; it needs an Expo Go version supporting that SDK. No Expo account is required for local web development.
+The Expo example is now **PureNative Tasks**: validated task entry, a virtualized list, native navigation, details, completion/deletion, saved theme preferences and explicit recovery for unreadable data. Tasks stay on the device through AsyncStorage. The original counter remains in Settings and at `/counter` on web.
 
 ```sh
-npm run demo:web              # Expo web preview
-npm run demo:export           # Local iOS, Android and web JS/assets export
+npm run demo:web
+npm run demo:export
 npx playwright install chromium
-npm run test:browser          # Actual Expo bundle, desktop + mobile browser
+npm run test:browser
+npm run benchmark
 ```
 
-To use an existing Google Chrome installation instead of downloading Chromium, run `PLAYWRIGHT_BROWSER_CHANNEL=chrome npm run test:browser` (macOS/Linux).
+An existing Chrome installation can be used with `PLAYWRIGHT_BROWSER_CHANNEL=chrome npm run test:browser`. Native development needs the documented Android/iOS toolchain. `npm run native:android` and `npm run native:ios` build the example; generated platform projects are ignored by Git. Exports alone are JS/assets bundles, not signed store applications or native runtime tests.
 
-`demo:export` bundles JavaScript/assets. It does not compile an IPA/APK, run a native device, or upload anything. To check Expo package compatibility, run `npx expo install --check` from `apps/example`.
+## API
 
-## Workspace
-
-```text
-packages/core/    The purenative library; ESM + CommonJS + declarations
-apps/example/    Expo counter, entirely .ts, with browser integration checks
-docs/            Runtime, modifier and release limitations
-.github/         CI checks; no publish/deploy workflow
-```
-
-The example consumes the local workspace package named `purenative`. Metro uses its `react-native` source entry, so edits refresh without rebuilding. Generic bundlers and CommonJS consumers use `dist`; run `npm run build` first. This package has **not** been uploaded to npm; an npm install command for a public PureNative release is intentionally omitted.
-
-## MVP API
-
-| Factory | Native output | Details |
+| Factory | Native foundation | Main additions |
 | --- | --- | --- |
-| `Column(children?)` | `View` | `flexDirection: 'column'` |
-| `Row(children?)` | `View` | `flexDirection: 'row'` |
-| `Box(children?)` | `View` | Normal View flow; no implicit overlays |
-| `Text(stringOrNumber)` | `Text` | Plain text content |
-| `Button(label, onPress)` | `Pressable` + `Text` | Button accessibility role, minimum height 44 |
+| `Column(children?)`, `Row(children?)`, `Box(children?)` | View | spacing, alignment, centering; Box retains ordinary native View flow |
+| `Text(value)` | Text | typography, plain string/number content |
+| `Button(label, onPress)` | Pressable + Text | label typography, disabled state and native pressed-state styling |
+| `Pressable(children, onPress)` | Pressable | custom content, disabled state and state styling |
+| `TextField(value, onChangeText)` | TextInput | controlled value, placeholder, typography and typed native props/refs |
+| `Image(source)` | Image | typed source, native image styles and load/error props |
+| `Switch(value, onValueChange)` | Switch | controlled value and native props |
+| `Loading(props?)` | ActivityIndicator | native size/color/accessibility props |
+| `Scroll(children?)` | ScrollView | separate viewport/content styles and native scrolling props/refs |
+| `List(data, renderItem, keyExtractor)` | FlatList | typed items, required stable keys, empty/header/footer content and native virtualization |
+| `Modal(visible, onRequestClose, children)` | Modal | explicit back/dismiss handling and native presentation props |
+| `Native(Component, props, children?)` | Existing React component | typed interoperability, refs, animated styles and React lifecycle |
 
-All builders support `.padding`, `.paddingHorizontal`, `.paddingVertical`, `.margin`, `.marginHorizontal`, `.marginVertical`, `.background`, `.cornerRadius`, `.width`, `.height`, `.flex`, `.fillMaxWidth`, `.fillMaxSize`, `.opacity`, `.style`, `.props`, `.key` and `.render`.
-
-- Layouts add `.spacing`, `.alignItems`, `.justifyContent` and `.center` (both axes).
-- Text adds `.fontSize`, `.fontWeight`, `.bold`, `.color` and `.textAlign`.
-- Button adds `.onPress`, `.disabled`, `.fontSize`, `.fontWeight`, `.bold`, `.color` and `.textStyle`.
-
-`.style()` accepts a plain typed native style object. `.props()` accepts typed native event, accessibility, test and ref props, excluding `style`, `children` and `key`. Use the matching DSL methods for those. Button `.style()` affects the Pressable; `.color()` / `.textStyle()` affect its label. Disabled state suppresses native press handling and is exposed to accessibility; supply the visual disabled treatment yourself.
+Styled builders share padding/margin, logical start/end spacing, background, border, size constraints, flex, opacity, `.style()`, `.props()`, `.key()` and `.render()`. Plain styles remain native, component-specific types. Button `.color()` and `.textStyle()` target the label; its `.style()` targets the Pressable. `.stateStyle(({ pressed }) => ...)` merges a native state-specific style over the base style. Use existing native props for platform ripple, focus, hover and loading behavior.
 
 ```ts
-const heading = Text('Reusable').fontSize(24);
-const green = heading.color('#176A4C');
-const blue = heading.color('#2563EB');
-// heading remains unchanged; all modifiers return new builders.
+const title = Text('Reusable').fontSize(24);
+const green = title.color('#176A4C'); // title stays unchanged
+
+TextField(name, setName).placeholder('Your name').padding(12);
+Scroll([Text('Content')]).contentStyle({ padding: 24, gap: 12 });
+List(items, ({ item }) => Text(item.title), item => item.id)
+  .empty(Text('No items yet'));
 ```
 
-## React, hooks and interoperability
+## Themes and React interoperability
 
-A builder is a description, **not a React element**. Return `.render()` at a component boundary, or use `toReact(builder)` when a React node is required. Nested builders are converted automatically by containers. Existing React elements pass through unchanged.
+Create a theme once at module scope. `Provider` and `useTheme` use ordinary React context and hooks. Provider mode can be `light`, `dark` or `system`; the resolved tokens are copied snapshots. See the application for persistent preferences and responsive native layouts.
 
 ```ts
-import { createElement, useEffect, useState } from 'react';
-import { ActivityIndicator } from 'react-native';
-import { Column, Text } from 'purenative';
+import { createElement } from 'react';
+import { createTheme, Native, Text } from 'purenative';
 
-function Profile({ name }: { name: string }) {
-  const [visits] = useState(1);
-  useEffect(() => { /* subscribe; return cleanup if needed */ }, []);
-  return Text(`${name}: ${visits}`).render();
+const Theme = createTheme({ light: { ink: '#18382E' }, dark: { ink: '#F0F5EE' } });
+function Greeting({ name }: { name: string }) {
+  const { theme } = Theme.useTheme();
+  return Text(`Hello, ${name}`).color(theme.ink).render();
 }
-
-export function Screen() {
-  return Column([
-    createElement(Profile, { name: 'Ada' }),
-    createElement(ActivityIndicator, { accessibilityLabel: 'Loading' }),
-  ]).spacing(12).render();
+function App() {
+  return createElement(Theme.Provider, { mode: 'system' }, Native(Greeting, { name: 'Ada' }).render());
 }
 ```
 
-Use `createElement(Profile, props)` to mount custom components. **Do not call `Profile(props)` directly.** React owns component identity, hooks, effects, context, refs and reconciliation. Define custom component types outside render functions, as in ordinary React. You can also place `builder.render()` inside existing JSX applications.
+A builder is a description. Return `.render()` at React component boundaries; nested builders are converted automatically. Existing React elements retain their identity. Mount custom components using `Native(Component, props)` or React `createElement`; React invokes them and owns their state/effects. For stateful list rows, return `Native(RowComponent, { item })` from `renderItem` instead of calling a component function or hooks inside that callback.
 
-Use stable `.key(id)` values for changing lists:
+`.props()` preserves native events, accessibility and ref types. `Native` also accepts the target component's full style API, including animated values and render props. Required component props remain required; for components with a required `children` prop, pass a normal React node in that prop. Explicit third-argument children override a children prop, following React creation behavior.
 
-```ts
-Column(items.map(item => Text(item.title).key(item.id))).render();
-```
+Use stable `.key(id)` values for changing ordinary child arrays. `List` requires a key extractor. View containers accept arrays, nested arrays, conditions, builders and React elements; wrap raw text in `Text`. Key warnings are not guaranteed for the outer child array.
 
-Unkeyed children keep positional identity; key warnings are not guaranteed by this helper. Containers accept arrays, nested arrays, booleans, `null`, `undefined`, builders and existing React elements. Raw strings/numbers belong in `Text`, not directly in `Column`, `Row` or `Box`.
+## Modifier semantics
 
-## Modifier ordering and limitations
-
-Modifiers merge properties into **one native style object**, without adding wrapper Views. Later writes to the **same property** win. This is **not Compose's ordered modifier chain**:
+Modifiers merge properties into one native style object. Later writes to the **same property** win. Different native properties coexist, and React Native resolves shorthand/axis/edge precedence. Ordered Compose modifier semantics are outside the accepted architecture.
 
 ```ts
-Box().padding(8).padding(24);                    // padding: 24
-Box().background('red').padding(8);              // one View
-Box().padding(8).background('red');              // same appearance
-Box().paddingHorizontal(8).padding(24);          // both properties remain
+Box().padding(8).padding(24);             // final padding is 24
+Box().background('red').padding(8);       // same appearance as padding then background
+Box().paddingHorizontal(8).padding(24);   // retains both native properties
 ```
 
-React Native/Yoga resolves shorthand, axis and edge precedence, regardless of the order of those different property names. `.paddingHorizontal(8).padding(24)` does not clear the earlier horizontal property. Use one consistent spacing form or specify the final edge values yourself. Nested `Box` containers are the explicit way to create separate padding/background layers.
+Use explicit Box layers for distinct background/padding regions. `.fillMaxSize()` means `{ flex: 1, width: '100%' }` within available flex space. Box does not create automatic overlays. Scroll/List `.padding()` affects the viewport; `.contentStyle()` affects the content container. Nested style patches such as `transform` replace that full property.
 
-Other MVP limits:
+Styles and child arrays are copied/frozen, and trusted immutable snapshots are shared across branches. Native props are shallow snapshots; callbacks, refs, item objects and opaque native values retain React's usual caller-ownership rules. Circular plain style objects are rejected. See [runtime semantics](docs/semantics.md).
 
-- Only the five factories above; no text input, rich text, lists, navigation, theme engine or standalone `Modifier` object yet. Use existing React Native components through `createElement`.
-- Conservative peer ranges: React `^19.3.0`, React Native `^0.88.0`. Older releases have not been validated. Expo is only needed by the example.
-- `.fillMaxSize()` is `{ flex: 1, width: '100%' }`; it fills available flex space, not an unconstrained screen. The app handles safe areas.
-- Box is a View, not an automatic Compose-style overlay. Absolute positioning remains an explicit native style.
-- Builders snapshot their styles and child arrays. Native props are shallow-copied like React props: treat nested props, callbacks, refs and opaque animated/native objects as caller-owned values; don't mutate them after use.
-- Style arrays, StyleSheet IDs and Pressable style callbacks are outside `.style()` for now. Render existing native elements directly for those APIs.
-- Every chain allocates descriptions and copies state. No performance or bundle-size claim has been benchmarked; use native virtualized lists for large collections.
-- Web integration tests do not prove native touch, layout, font or assistive-technology behavior. Native device checks remain a release gate.
+## Checks, maintenance and releases
 
-See [runtime semantics](docs/semantics.md) and the [release checklist](docs/releasing.md) for details.
+`npm run check` covers builds, strict typing, unit/integration cases, maintenance-tool tests, package exports and a genuinely independent tarball consumer. Browser tests exercise the actual Expo bundle on desktop/mobile. Native CI builds release-mode applications and runs the shared interaction flow on Android/iOS. Consult the [validation record](docs/validation.md) for what has actually passed and which manual gates remain.
 
-## Validation and contributing
+Dependabot prepares weekly dependency PRs. An upstream watcher creates deduplicated review issues from official Compose, SwiftUI and Flutter sources. Updates are reviewed; no automatic merge or automatic feature port is enabled. See [maintenance and release operation](docs/maintenance.md) and [compatibility](docs/compatibility.md).
 
-`npm run check` builds the library, checks the full workspace including positive/negative API typing cases, runs real React Native Web integration tests and checks the package contents/entry points. `npm run test:browser` exercises the actual Metro/Expo bundle. CI also exports all three platforms. There is no publish step.
+```sh
+npm run release:prepare
+node scripts/publish-release.mjs   # integrity-checked npm dry run; no upload
+```
 
-The initial local checks passed: 17 unit/integration tests, two browser checks and all three platform exports. Native runtime checks are still outstanding. See the [validation record](docs/validation.md) for screenshots, exact scope and the known moderate advisory in Expo's dependency tree.
+The GitHub release workflow defaults to a dry run and requires web/package and native checks before preparing an artifact. Actual npm publication requires the owning account or configured trusted publishing. Candidates use `next`; stable releases require the versioned manual evidence. Source publication on GitHub does not upload a package to npm.
 
-Please include the smallest `.ts` reproduction, expected behavior, platform and SDK version with an issue or pull request. For a change, run the relevant checks above and document changes to native style semantics. Keep the MVP small; grow the API from real use cases.
+Current limits include plain-text-only Text, a narrow validated dependency target, and manual native quality checks. Navigation, networking, storage and authentication belong to existing React integrations rather than new PureNative runtimes. No native frame-rate or device-memory performance claim is made from the construction benchmark.
 
-## License
+## Contributing and license
 
-[MIT](LICENSE) © 2026 PureNative contributors. Third-party dependencies retain their own licenses.
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [roadmap](docs/roadmap.md), [release checklist](docs/releasing.md), [changelog](CHANGELOG.md) and [security policy](SECURITY.md).
+
+[MIT](LICENSE) © 2026 PureNative contributors. Dependencies retain their own licenses.

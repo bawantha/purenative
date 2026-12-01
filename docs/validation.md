@@ -1,31 +1,50 @@
-# MVP validation — 1 December 2026
+# Release-candidate validation — 1 December 2026
 
-Local environment: macOS, Node 24.21.0, npm 11.19.0. Example: Expo 58.1.0, React Native 0.88.1, React/React DOM 19.3.0, React Native Web 0.21.4. Versions are locked in `package-lock.json`.
+Candidate: **0.2.0-rc.1**. Local environment: macOS, Node 24.21.0 and npm 11.19.0. Expo 58.1, React Native 0.88.1, React 19.3.0 and TypeScript 6.0.3. See the lockfile and [compatibility.md](compatibility.md).
 
-| Check | Result | Scope |
+| Check | Most recent local result | Scope |
 | --- | --- | --- |
-| `npm run check` | Passed | ESM/CommonJS build, declarations, strict workspace typing, tests, package checks |
-| Vitest | 17 tests passed, 2 files | Immutable branches, nested style/child snapshots, conversion, keys, native props/refs, button styles/disabled state, hook state, context, effects and cleanup |
-| Compile-time API cases | Passed | Positive/negative fluent API checks; separate NodeNext consumers select ESM `.d.ts` and CommonJS `.d.cts` through actual package exports |
-| `npx expo install --check` | Passed | Expo reports dependencies up to date |
-| `npm run demo:export` | Passed | Local iOS and Android Hermes bundles and web JS/assets; no signed native app or upload |
-| Playwright with installed Google Chrome | 2 checks passed | Desktop viewport and Pixel 7 mobile emulation against the actual Expo/Metro bundle |
-| `npm pack --workspace=purenative` | Passed | Local archive: 16 files including built exports, types, native source, README and MIT license; no React/RN bundled |
-| Dependency singleton check | Passed | Demo and core resolve one React and one React Native instance |
+| `npm run check` | Passed | Builds, strict typing, unit/integration tests, maintenance tests, package checks, isolated consumer |
+| Vitest | 36 passed, 5 files | Original builder/lifecycle cases, controlled inputs, refs, keyed virtualized rows, native props, themes, immutable sharing, storage concurrency/recovery/limits and render-error recovery |
+| Maintenance tools | 4 passed | Stable Compose selection, canonical SwiftUI content digests, Flutter content isolation, review markers |
+| Independent consumer | Passed | Installs the tarball outside the workspace, checks ESM/CommonJS declarations, enforces one React copy, mounts a real React app and updates hook state |
+| Browser end-to-end | 8 passed | Actual Expo bundle; desktop and mobile counter, task creation/validation/persistence/completion/deletion, modal cancellation, saved appearance and corrupt-data recovery |
+| Expo dependency compatibility | Passed before final release preparation; rechecked after example additions | Explicit SDK dependency alignment |
+| npm release preparation/dry run | Passed | Staged public manifest, archive integrity and explicit `next` tag; no upload |
+| Upstream source preview | Passed | Official Compose, SwiftUI and Flutter sources parsed successfully; no issues created by the local preview |
+| `npm audit` | 0 vulnerabilities | Scoped patched minimatch override applied; recheck at release time |
+| Expo fingerprinting | Passed | Generated a valid Android project fingerprint after the dependency override |
+| Workflow syntax | Passed | actionlint 1.7.12; native and release execution evidence is separate |
+| Native Android release app | In progress | Local native toolchain build; result must be recorded after completion |
+| Native iOS/Android CI | Configured; awaiting first run | Release-mode applications and the shared Maestro interaction flow |
+| Physical-device / VoiceOver / TalkBack / large-font / RTL acceptance | Outstanding | Versioned manual gates in `releases/readiness.json` |
 
-The browser story is: press Increase/Decrease/Reset → native Pressable handler → React hook state → reconstructed descriptions → updated displayed count. All those boundaries passed. Zero does not decrement, disabled controls are exposed as disabled, no page errors were observed, and the mobile document did not overflow horizontally. There is no backend or external data request in this example.
+The Tasks story exercises real persisted data and native navigation: validate input → save locally → reload → open details → complete → cancel deletion → confirm deletion → reload again. Theme preferences survive reload. Invalid/future-schema data is not overwritten until the user explicitly resets it. Failed writes preserve the previous document, concurrent operations are serialized, and the writer respects the same task limit as the reader.
 
-Both screenshots were opened and visually inspected for the actual content, control labels and clipping:
+Screenshots from the successful browser run were opened and inspected for labels, actual content, clipping, theme consistency and horizontal overflow:
 
-- [Desktop preview](images/counter-desktop.png)
-- [Mobile browser preview](images/counter-mobile.png)
+- [Tasks, desktop](images/tasks-desktop.png)
+- [Tasks, mobile browser](images/tasks-mobile.png)
+- [Settings, dark mobile browser](images/settings-dark-mobile.png)
 
-An iPhone 17 simulator booted successfully, but Expo Go was not installed and its download was slow. That download was stopped and the simulator was shut down. **The counter has not been exercised on native iOS/Android hardware or in a native simulator runtime.** Browser mobile emulation does not replace that work. Safe areas, native text/layout, screen readers and gestures still need device checks before release. No signed IPA/APK was built.
+## Construction benchmark
 
-## Known dependency advisory
+Node 24.21.0, macOS arm64; 100 measured samples after warm-up. Values below are milliseconds for the entire named operation.
 
-`npm audit` reports **3 moderate entries** in the example's Expo dependency tree: `minimatch`, `@expo/fingerprint`, and `expo`. These are one underlying advisory and its dependency propagation, not three independent findings. The underlying entry is [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), concerning globparts amplification in minimatch. Core has no bundled third-party dependencies and declares React/React Native as external peers.
+| Scenario | Median ms | p95 ms |
+| --- | --- | --- |
+| 100-row construction and React element conversion | 0.498 | 1.239 |
+| 100 immutable branches with shared nested styles | 0.183 | 0.525 |
+| 100 styled interactive descriptions | 0.435 | 0.895 |
 
-The audit's proposed automatic fix changes Expo to SDK 52.0.49, a major downgrade incompatible with this SDK 58 example. No forced downgrade or unvalidated transitive major override was applied. Recheck the advisory and use a compatible upstream fix before a public release.
+This measures description construction and React element creation. It excludes native layout, frame rate, device memory and end-user responsiveness. The measurements are a local baseline, not a performance guarantee. `npm run benchmark` writes a fresh machine-specific report to `work/benchmark.json`.
 
-The simulator/browser download attempt and the package archive were local. The source is now available at [bawantha/purenative](https://github.com/bawantha/purenative). No npm publication or deployment was created. The provisional package name remains unchecked.
+## Dependency advisory resolution
+
+The initial MVP reported three moderate entries propagating one minimatch advisory through Expo fingerprinting. A scoped `@expo/fingerprint` override now selects minimatch 11.0.1. After `npm update minimatch`, `npm audit` reported zero vulnerabilities, the dependency tree was valid and Expo fingerprint generation passed. No forced SDK downgrade was used.
+
+## Publication and remaining scope
+
+Source is public on [GitHub](https://github.com/bawantha/purenative). The npm candidate was prepared and dry-run inspected; npm account authentication is not present on this machine and no registry upload has occurred. Registry lookup did not find a public `purenative` package, but naming/ownership clearance is still outstanding.
+
+Native bundle export, emulator/simulator interaction, physical-device QA and accessibility sign-off are distinct checks. Pending entries above must not be represented as passed. Stable publication is deliberately gated by `releases/readiness.json`.

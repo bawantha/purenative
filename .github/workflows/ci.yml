@@ -2,6 +2,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -10,13 +11,14 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npm run benchmark
       - run: npx expo install --check
         working-directory: apps/example
       - run: npm run demo:export
@@ -28,3 +30,10 @@ jobs:
         env:
           CI: '1'
           EXPO_NO_TELEMETRY: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-and-package-evidence
+          path: |
+            test-results
+            work/benchmark.json

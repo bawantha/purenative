@@ -1,0 +1,51 @@
+name: Prepare or publish npm release
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Upload the checked package to npm (requires configured npm trusted publishing)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+  native:
+    uses: ./.github/workflows/native.yml
+  release:
+    needs: [check, native]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:package
+      - run: npm run release:prepare
+      - name: Inspect npm upload without publishing
+        run: node scripts/publish-release.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-release-candidate
+          path: |
+            work/release/*.tgz
+            work/release/manifest.json
+      - name: Publish through npm trusted publishing
+        if: inputs.publish
+        run: node scripts/publish-release.mjs --publish

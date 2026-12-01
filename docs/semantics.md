@@ -1,6 +1,6 @@
 # Runtime and modifier semantics
 
-PureNative builds immutable descriptions, then uses React `createElement` to emit `View`, native `Text` or `Pressable` elements. There is no custom renderer, hook dispatcher, compiler, native module or component function invocation. A user component returns a React element by calling `.render()` on its root description. Description construction never runs child component functions.
+PureNative builds immutable descriptions, then uses React `createElement` to emit ordinary React Native elements, including views, text, inputs, lists and interaction controls. There is no custom renderer, hook dispatcher, compiler, native module or component function invocation. A user component returns a React element by calling `.render()` on its root description. Description construction never runs child component functions.
 
 The accepted production direction is to preserve React Native behavior through a cleaner TypeScript interface. Native style merging remains the modifier contract. Separate layout regions use explicit containers. Feature proposals inspired by Compose, SwiftUI or Flutter must fit that contract; matching those frameworks' ordered modifier or layout behavior is outside this direction. See the [production roadmap](roadmap.md).
 
@@ -32,7 +32,7 @@ All modifiers target the same native element. `background().padding()` and `padd
 
 Builder objects, their internal state, child arrays, and plain style objects/arrays are copied and frozen. Input style objects are not frozen. Each `.render()` returns a new React element and outer style object; changing that returned outer style cannot affect the builder. Its nested plain styles remain frozen snapshots.
 
-Native props are shallow snapshots, and existing React elements retain their identity. Nested native prop objects, callback closures, refs and opaque native/animated values are not recursively cloned or frozen. This is intentional: cloning an Animated.Value or freezing a ref breaks its owner. Treat these values with React's usual immutability rules. Circular style objects are unsupported.
+Native props are shallow snapshots, and existing React elements retain their identity. Nested native prop objects, callback closures, refs and opaque native/animated values are not recursively cloned or frozen. This is intentional: cloning an Animated.Value or freezing a ref breaks its owner. Treat these values with React's usual immutability rules. Circular plain style objects are rejected with a descriptive error.
 
 The runtime does not memoize descriptions, cache elements or infer stable keys. Reconstruct chains inside React render to capture fresh state; use functional state updates when appropriate. Do not keep a permanently cached description with callbacks that close over stale state.
 
@@ -43,3 +43,13 @@ Text forwards native accessibility props and supports normal platform font scali
 The Expo example uses safe-area-context, live count announcements, large controls and functional state updates. Browser checks validate behavior through React Native Web; they do not certify iOS/Android screen readers, fonts, native layout or gesture behavior.
 
 Reference: React's [`createElement`](https://react.dev/reference/react/createElement) API creates elements without JSX. Expo's [SDK reference](https://docs.expo.dev/versions/latest/) describes SDK/React Native version coupling; the actual example versions are pinned in its manifest and lockfile.
+
+## Expanded controls
+
+TextField and Switch are controlled; their state belongs in React components. Image and Loading forward native source/load/accessibility or size/color props. Scroll and List keep viewport styles separate from content-container styles. List requires an explicit key extractor and delegates virtualization to FlatList. Its data array is snapshotted, while item objects remain caller-owned values. Use `Native(RowComponent, props)` for hook-using rows; renderItem itself is a native render callback.
+
+Pressable and Button `.stateStyle()` callbacks are passed to the native Pressable boundary and merged over base styles for the current pressed state. They are not evaluated during description construction. Label typography remains separate on Button. Modal requires an onRequestClose callback and keeps native presentation semantics.
+
+`Native` creates standard React elements without invoking component functions. It accepts full typed native/component props, including refs, animated styles and render props, and can convert an explicit builder child sequence. Native prop snapshots remain shallow. React providers, custom stateful components and navigation integrations keep their ordinary lifecycles.
+
+`createTheme` is called at module scope. Its Provider and hook use React context; the provider resolves light/dark/system mode and supplies copied token snapshots. Call the hook inside a React component, then construct builders from its tokens.

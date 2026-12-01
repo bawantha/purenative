@@ -39,7 +39,7 @@ for (const peer of ['react', 'react-native']) {
 // Resolve the actual package exports without the workspace's source path alias.
 // NodeNext chooses .d.ts for ESM and .d.cts for the CommonJS consumer.
 execFileSync(process.execPath, [
-  'node_modules/typescript/bin/tsc', '--noEmit', '--strict', '--skipLibCheck',
+  'node_modules/typescript/bin/tsc', '--ignoreConfig', '--noEmit', '--strict', '--skipLibCheck',
   '--target', 'ES2022', '--module', 'NodeNext', '--moduleResolution', 'NodeNext',
   'scripts/fixtures/consumer.mts', 'scripts/fixtures/consumer.cts',
 ], { stdio: 'inherit' });

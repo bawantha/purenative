@@ -1,0 +1,46 @@
+appId: com.bawantha.purenative.example
+---
+- launchApp:
+    clearState: true
+- assertVisible: Your tasks
+- tapOn:
+    id: add-task
+- tapOn:
+    id: save-task
+- assertVisible: Enter a task title.
+- tapOn:
+    id: task-title
+- inputText: NativeSmokeTask
+- tapOn:
+    id: task-notes
+- inputText: Tested on a native device
+- hideKeyboard
+- tapOn:
+    id: save-task
+- tapOn: Open NativeSmokeTask
+- assertVisible: Tested on a native device
+- tapOn: Task complete
+- assertVisible: Completed
+- tapOn:
+    id: delete-task
+- assertVisible: Delete this task?
+- tapOn: Cancel
+- tapOn:
+    id: delete-task
+- tapOn: Confirm delete
+- assertVisible: Your tasks
+- tapOn: Settings
+- tapOn:
+    id: dark-mode
+- assertVisible: 'Appearance: dark'
+- stopApp
+- launchApp
+- tapOn: Settings
+- assertVisible: 'Appearance: dark'
+- tapOn: Counter demo
+- assertVisible: PureNative
+- tapOn: Increase
+- assertVisible: '1'
+- tapOn: Reset
+- assertVisible: '0'
+- takeScreenshot: work/native/counter

@@ -5,6 +5,7 @@ import type { ColorValue, PressableProps, TextStyle, ViewStyle } from 'react-nat
 import { StyledBuilder } from './builder';
 import type { BuilderState } from './builder';
 import { copyStyle } from './style';
+import type { StateStyle } from './pressable';
 
 export type ButtonProps = Omit<ComponentPropsWithRef<typeof Pressable>, 'children' | 'style' | 'key'>;
 export type PressHandler = NonNullable<PressableProps['onPress']>;
@@ -16,6 +17,7 @@ export class ButtonBuilder extends StyledBuilder<ViewStyle, ButtonProps, ButtonB
     private readonly label: string,
     state: BuilderState<ViewStyle, ButtonProps>,
     labelStyle: TextStyle,
+    private readonly dynamicStyle?: StateStyle,
   ) {
     super(state);
     this.labelStyle = copyStyle(labelStyle);
@@ -23,11 +25,14 @@ export class ButtonBuilder extends StyledBuilder<ViewStyle, ButtonProps, ButtonB
   }
 
   protected derive(state: BuilderState<ViewStyle, ButtonProps>): ButtonBuilder {
-    return new ButtonBuilder(this.label, state, this.labelStyle);
+    return new ButtonBuilder(this.label, state, this.labelStyle, this.dynamicStyle);
   }
 
   textStyle(style: TextStyle): ButtonBuilder {
-    return new ButtonBuilder(this.label, this.state, { ...this.labelStyle, ...style });
+    return new ButtonBuilder(this.label, this.state, { ...this.labelStyle, ...style }, this.dynamicStyle);
+  }
+  stateStyle(style: StateStyle): ButtonBuilder {
+    return new ButtonBuilder(this.label, this.state, this.labelStyle, style);
   }
   fontSize(value: number): ButtonBuilder { return this.textStyle({ fontSize: value }); }
   fontWeight(value: TextStyle['fontWeight']): ButtonBuilder { return this.textStyle({ fontWeight: value }); }
@@ -38,13 +43,14 @@ export class ButtonBuilder extends StyledBuilder<ViewStyle, ButtonProps, ButtonB
 
   render(): ReactElement {
     const { disabled, accessibilityState, ...nativeProps } = this.state.nativeProps;
+    const base = { ...this.state.style };
     return createElement(Pressable, {
       accessibilityRole: 'button',
       ...nativeProps,
       disabled,
       accessibilityState: disabled == null ? accessibilityState : { ...accessibilityState, disabled },
       key: this.state.key,
-      style: { ...this.state.style },
+      style: this.dynamicStyle ? state => ({ ...base, ...this.dynamicStyle!(state) }) : base,
     }, createElement(NativeText, { style: { ...this.labelStyle } }, this.label));
   }
 }

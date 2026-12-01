@@ -25,7 +25,12 @@ export function toReact(node: PureNode): ReactNode {
 }
 
 /** Snapshot arrays only; never freeze or clone a caller's React elements. */
+const childSnapshots = new WeakSet<readonly Child[]>();
+
 export function snapshotChildren(children: readonly Child[]): readonly Child[] {
-  return Object.freeze(children.map(child =>
+  if (childSnapshots.has(children)) return children;
+  const result = Object.freeze(children.map(child =>
     Array.isArray(child) ? snapshotChildren(child as readonly Child[]) : child));
+  childSnapshots.add(result);
+  return result;
 }

@@ -1,6 +1,6 @@
 # Production direction and roadmap
 
-Decision accepted on 1 December 2026: PureNative will provide a stable, JSX-free TypeScript interface that preserves React Native behavior. This document records the chosen direction and proposed delivery order. It does not claim that the production milestones or maintenance automation are implemented.
+Decision accepted on 1 December 2026: PureNative will provide a stable, JSX-free TypeScript interface that preserves React Native behavior. This document records the chosen direction and proposed delivery order. Implementation status is recorded below; pending validation is not treated as completed work.
 
 ## Product contract
 
@@ -11,11 +11,11 @@ Decision accepted on 1 December 2026: PureNative will provide a stable, JSX-free
 - Navigation, application state, networking, storage and authentication use existing React ecosystem integrations. Core growth focuses on UI construction.
 - Compose, SwiftUI and Flutter are design references. Adopt useful ideas through reviewed proposals with native feasibility, compatibility and accessibility evidence.
 
-## Current baseline
+## Current implementation
 
-The MVP contains Column, Row, Box, Text and Button, immutable descriptions, React element conversion, typed native props/ref forwarding and the Expo counter. Existing checks cover builds, declarations, typing, package contents, 17 unit/integration tests, two browser checks and three platform exports. See [validation.md](validation.md) for the evidence and limitations.
+Version 0.2.0-rc.1 includes the expanded native controls, Native interoperability, context themes, pressed-state styling, immutable snapshot sharing and the local-first Tasks example. Unit, browser, packed-consumer and construction benchmark checks are implemented. Native Android/iOS release-build and Maestro workflows are configured. Consult [validation.md](validation.md) for actual results.
 
-Native runtime checks, broad compatibility, benchmarks, production controls and automatic maintenance are still outstanding. Platform bundle export is not a native device test.
+Weekly Dependabot updates, an official-source upstream watcher and integrity-checked release preparation are implemented. They do not automatically merge API changes or publish npm packages. Registry authentication, trusted-publisher setup, a backup maintainer and manual stable-release evidence remain outside the completed code.
 
 ## Milestone 1: native-verified core
 
@@ -34,7 +34,7 @@ Acceptance: the packed package works in the documented native configurations, be
 
 Grow the API from one example with a form, a virtualized list, a detail screen, images, a modal and keyboard handling. Navigation uses a documented existing integration. Examples and application UI stay in `.ts` without JSX.
 
-Candidate factory names below are proposals, not exported APIs:
+The following factories are implemented; native acceptance evidence is still tracked separately:
 
 | Capability | Native foundation | Important checks |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ Acceptance: the example's complete flows work on both native platforms using the
 
 Prepare a stable release only after native, package-consumer, compatibility and example gates are satisfied. Resolve naming, dependency advisories and the remaining [release checklist](releasing.md); add changelogs, versioning and migration guidance. Keep npm publication disabled until separately authorized.
 
-Two different maintenance streams are proposed:
+Two different maintenance streams are implemented:
 
 | Stream | Input | Result |
 | --- | --- | --- |
@@ -65,10 +65,10 @@ Start dependency maintenance with PRs for review. React/RN/Expo combinations mus
 
 Consider automatic merges later for narrowly allowlisted development-tool patches after required checks are dependable. Dependency update labels or a green build alone do not authorize changes to public APIs, native behavior, support ranges or releases.
 
-A framework watcher should retain source links and release identifiers, avoid duplicate proposals, and distinguish applicable, partially supported and irrelevant upstream changes. An AI implementation proposal needs tests against the existing contract and human review of product/behavior changes. This roadmap enables no scheduled workflow, autonomous merge or release by itself.
+A framework watcher should retain source links and release identifiers, avoid duplicate proposals, and distinguish applicable, partially supported and irrelevant upstream changes. An AI implementation proposal needs tests against the existing contract and human review of product/behavior changes. The weekly workflows are defined in `.github`; autonomous merging is not enabled and npm publication remains an explicit release action.
 
 Acceptance: update PRs and failure reports are actionable, required checks are enforced, releases are traceable to reviewed commits, and a named owner plus a backup can handle exceptions. Routine maintenance can be automated; ongoing ownership is still required.
 
 ## Immediate next milestone
 
-Complete the native-verified core first. Keep the five existing factories and native style-merge semantics stable while establishing device, package-consumer and performance evidence. The realistic application then determines which additional factories earn their place.
+Finish native acceptance runs and the remaining manual release evidence, keeping the current native style-merge contract stable. The task application and expanded controls now provide the concrete integration surface for that work.

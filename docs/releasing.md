@@ -1,16 +1,16 @@
-# Before the first npm release
+# Releasing PureNative
 
-The source is available at [bawantha/purenative](https://github.com/bawantha/purenative). The npm package has not been released; no npm publication or deployment workflow is configured. `private: true` on the core package is an intentional npm release guard, not an indication that the MIT source is proprietary.
+Source is public at [bawantha/purenative](https://github.com/bawantha/purenative). The current version is a release candidate. npm publication needs the owning account; it has not happened yet.
 
-- Resolve the provisional name. Check npm ownership/availability, similar projects, trademarks, domains and handles. No availability or legal clearance is implied by this repository. Rename package/imports/demo/docs consistently if necessary.
-- Review repository, issue tracker and maintainer metadata for the npm release. The package already links to the GitHub repository and its issue tracker.
-- Run `npm ci`, `npm run check`, the Expo dependency compatibility check, `npm run demo:export` and `npm run test:browser`.
-- Exercise the example on physical iOS and Android devices and simulators/emulators. Check safe areas, font scaling, native layout, touch, disabled buttons, VoiceOver/TalkBack, refs and real native third-party interoperability.
-- Review the conservative peer ranges against the versions actually tested. Add a compatibility matrix before claiming support for older React/React Native versions.
-- Resolve the known Expo dependency advisory documented in [validation.md](validation.md) using a compatible upstream fix; avoid an automatic forced SDK downgrade.
-- Review modifier ordering, plain-text-only Text, native prop immutability and unkeyed-list behavior with early users. Keep these limitations visible.
-- Inspect a local `npm pack --workspace=purenative` archive and test it in a separate Expo consumer, including declarations and both bundler entry modes. Do not assume a workspace-only test proves published-package integration.
-- Confirm license/copyright, contributor policy, dependency licensing and release notes. Benchmark meaningful workloads before making performance claims.
-- Only with an explicit publication decision: change/remove the **library** `private` flag, add correct public metadata, re-inspect the pack, and publish through a separately reviewed workflow. The root and example stay private.
+1. Confirm the package name, account ownership and version. An npm 404 is an availability observation, not a reservation or name clearance.
+2. Run `npm ci` and `npm run check`; this includes an independent packed-package consumer. Run the Expo dependency check in `apps/example`, `npm run demo:export`, `npm run test:browser` and `npm run benchmark`.
+3. Require successful Android and iOS native validation runs for the release revision. Inspect their interaction reports and screenshots. Platform exports alone are insufficient.
+4. For a stable version, complete physical-device, assistive-technology, large-font/RTL and naming evidence in `releases/readiness.json`. Match the package version and set status to `stable-approved` only after the checks were actually completed. A prerelease remains on `next` while stable gates are outstanding.
+5. Review dependencies and `npm audit`, license, changelog, compatibility targets, native defaults, modifier ordering, keys and any migration impact. Retest Expo fingerprinting when changing its minimatch override.
+6. Run `npm run release:prepare`. Source stays private; only the staged manifest is prepared for a public package. Inspect `work/release/manifest.json` and the archive.
+7. Run `node scripts/publish-release.mjs` for an integrity-checked dry run. It does not upload a package.
+8. With publication authorized and npm account access configured, use `node scripts/publish-release.mjs --publish` for an initial authenticated upload, or the reviewed GitHub `release.yml` workflow with trusted publishing. That workflow reruns web/package and native checks.
 
-Neither build, export, test nor `npm pack` publishes to npm. The source repository is public on GitHub; a first npm registry upload or launch announcement remains separate work requiring the user's instruction.
+The workflow defaults to preparation only. Its upload job is restricted to main and the npm GitHub environment. Configure that environment's reviewers and npm's trusted-publisher association before uploading through CI. A first publication may need authenticated account bootstrap before registry-side trusted publishing can be configured.
+
+See [maintenance.md](maintenance.md) for operation and the exact division between dependency compatibility updates and upstream feature review. No upstream release silently changes PureNative's semantics.

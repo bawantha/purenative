@@ -10,7 +10,7 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    include: ['packages/core/tests/**/*.test.ts'],
+    include: ['packages/core/tests/**/*.test.ts', 'apps/example/**/*.test.ts'],
     setupFiles: ['packages/core/tests/setup.ts'],
     clearMocks: true,
   },

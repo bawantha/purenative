@@ -46,6 +46,10 @@ export abstract class StyledBuilder<S extends ViewStyle, P extends object, Self>
   paddingVertical(value: ViewStyle['paddingVertical']): Self {
     return this.patchStyle({ paddingVertical: value });
   }
+  paddingStart(value: ViewStyle['paddingStart']): Self { return this.patchStyle({ paddingStart: value }); }
+  paddingEnd(value: ViewStyle['paddingEnd']): Self { return this.patchStyle({ paddingEnd: value }); }
+  paddingTop(value: ViewStyle['paddingTop']): Self { return this.patchStyle({ paddingTop: value }); }
+  paddingBottom(value: ViewStyle['paddingBottom']): Self { return this.patchStyle({ paddingBottom: value }); }
   margin(value: ViewStyle['margin']): Self { return this.patchStyle({ margin: value }); }
   marginHorizontal(value: ViewStyle['marginHorizontal']): Self {
     return this.patchStyle({ marginHorizontal: value });
@@ -53,12 +57,22 @@ export abstract class StyledBuilder<S extends ViewStyle, P extends object, Self>
   marginVertical(value: ViewStyle['marginVertical']): Self {
     return this.patchStyle({ marginVertical: value });
   }
+  marginStart(value: ViewStyle['marginStart']): Self { return this.patchStyle({ marginStart: value }); }
+  marginEnd(value: ViewStyle['marginEnd']): Self { return this.patchStyle({ marginEnd: value }); }
   background(value: ColorValue): Self { return this.patchStyle({ backgroundColor: value }); }
   cornerRadius(value: ViewStyle['borderRadius']): Self {
     return this.patchStyle({ borderRadius: value });
   }
   width(value: ViewStyle['width']): Self { return this.patchStyle({ width: value }); }
   height(value: ViewStyle['height']): Self { return this.patchStyle({ height: value }); }
+  minWidth(value: ViewStyle['minWidth']): Self { return this.patchStyle({ minWidth: value }); }
+  maxWidth(value: ViewStyle['maxWidth']): Self { return this.patchStyle({ maxWidth: value }); }
+  minHeight(value: ViewStyle['minHeight']): Self { return this.patchStyle({ minHeight: value }); }
+  maxHeight(value: ViewStyle['maxHeight']): Self { return this.patchStyle({ maxHeight: value }); }
+  alignSelf(value: ViewStyle['alignSelf']): Self { return this.patchStyle({ alignSelf: value }); }
+  borderWidth(value: number): Self { return this.patchStyle({ borderWidth: value }); }
+  borderColor(value: ColorValue): Self { return this.patchStyle({ borderColor: value }); }
+  overflow(value: ViewStyle['overflow']): Self { return this.patchStyle({ overflow: value }); }
   flex(value = 1): Self { return this.patchStyle({ flex: value }); }
   fillMaxWidth(): Self { return this.width('100%'); }
   fillMaxSize(): Self { return this.patchStyle({ flex: 1, width: '100%' }); }

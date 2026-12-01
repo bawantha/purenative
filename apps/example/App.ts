@@ -1,78 +1,58 @@
-import { createElement, useState } from 'react';
+import { createElement } from 'react';
 import type { ReactElement } from 'react';
 import { StatusBar } from 'react-native';
-import { initialWindowMetrics, SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Box, Button, Column, Row, Text } from 'purenative';
+import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context';
+import { Button } from 'purenative';
+import { TaskProvider, useTasks } from './context';
+import type { RootStack } from './navigation';
+import { AppTheme } from './theme';
+import Tasks from './screens/Tasks';
+import NewTask from './screens/NewTask';
+import TaskDetails from './screens/TaskDetails';
+import Settings from './screens/Settings';
+import Counter from './screens/Counter';
+import { AppErrorBoundary } from './ErrorBoundary';
 
-const colors = {
-  paper: '#F6F4EE',
-  ink: '#18382E',
-  muted: '#52675E',
-  accent: '#176A4C',
-  pale: '#E1EBE3',
-  white: '#FFFFFF',
-};
+const Stack = createNativeStackNavigator<RootStack>();
 
-function Counter(): ReactElement {
-  const [count, setCount] = useState(0);
-  const insets = useSafeAreaInsets();
+function Navigation(): ReactElement {
+  const { theme, mode } = AppTheme.useTheme();
+  const navigationTheme = {
+    ...(mode === 'dark' ? DarkTheme : DefaultTheme),
+    colors: { ...(mode === 'dark' ? DarkTheme.colors : DefaultTheme.colors),
+      primary: theme.accent, background: theme.paper, card: theme.paper, text: theme.ink, border: theme.border },
+  };
+  const screens = [
+    createElement(Stack.Screen<'Tasks'>, { key: 'Tasks', name: 'Tasks', component: Tasks, options: ({ navigation }) => ({
+      title: 'PureNative Tasks',
+      headerRight: () => Button('Settings', () => navigation.navigate('Settings')).color(theme.ink).padding(8).render(),
+    }) }),
+    createElement(Stack.Screen<'NewTask'>, { key: 'NewTask', name: 'NewTask', component: NewTask, options: { title: 'New task' } }),
+    createElement(Stack.Screen<'TaskDetails'>, { key: 'TaskDetails', name: 'TaskDetails', component: TaskDetails, options: { title: 'Task details' } }),
+    createElement(Stack.Screen<'Settings'>, { key: 'Settings', name: 'Settings', component: Settings, options: { title: 'Settings' } }),
+    createElement(Stack.Screen<'Counter'>, { key: 'Counter', name: 'Counter', component: Counter, options: { title: 'Counter demo' } }),
+  ];
+  const navigator = createElement(Stack.Navigator, {
+    screenOptions: { contentStyle: { backgroundColor: theme.paper } }, children: screens,
+  });
+  return createElement(SafeAreaProvider, { initialMetrics: initialWindowMetrics },
+    createElement(StatusBar, { barStyle: mode === 'dark' ? 'light-content' : 'dark-content' }),
+    createElement(NavigationContainer, {
+      theme: navigationTheme, children: navigator,
+      linking: { prefixes: ['purenative://'], config: { screens: {
+        Tasks: '', NewTask: 'new', TaskDetails: 'task/:id', Settings: 'settings', Counter: 'counter',
+      } } },
+    }),
+  );
+}
 
-  return Column([
-    createElement(StatusBar, { barStyle: 'dark-content' }),
-    Column([
-      Text('PureNative')
-        .fontSize(32)
-        .bold()
-        .color(colors.ink)
-        .props({ accessibilityRole: 'header' }),
-      Text('A counter, written without JSX.')
-        .fontSize(17)
-        .color(colors.muted),
-      Box([
-        Text(count)
-          .fontSize(72)
-          .bold()
-          .color(colors.ink)
-          .style({ fontVariant: ['tabular-nums'] })
-          .props({ testID: 'count', accessibilityLabel: `Count: ${count}`, accessibilityLiveRegion: 'polite' }),
-      ]).paddingVertical(24).center(),
-      Row([
-        Button('Decrease', () => setCount(value => Math.max(0, value - 1)))
-          .flex()
-          .cornerRadius(12)
-          .bold()
-          .background(colors.pale)
-          .color(colors.ink)
-          .disabled(count === 0)
-          .opacity(count === 0 ? 0.5 : 1),
-        Button('Increase', () => setCount(value => value + 1))
-          .flex()
-          .cornerRadius(12)
-          .bold()
-          .background(colors.accent)
-          .color(colors.white),
-      ]).spacing(12),
-      Button('Reset', () => setCount(0))
-        .color(colors.ink)
-        .disabled(count === 0)
-        .opacity(count === 0 ? 0.5 : 1),
-      Text('Column · Row · Box · Text · Button')
-        .fontSize(13)
-        .color(colors.muted)
-        .textAlign('center')
-        .paddingVertical(12),
-    ]).fillMaxWidth().style({ maxWidth: 440 }).spacing(12),
-  ])
-    .fillMaxSize()
-    .background(colors.paper)
-    .center()
-    .padding(24)
-    .style({ paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 })
-    .render();
+function ThemedApp(): ReactElement {
+  const { document } = useTasks();
+  return createElement(AppTheme.Provider, { mode: document.theme }, createElement(Navigation));
 }
 
 export default function App(): ReactElement {
-  // Existing React components are interoperable through createElement. React,
-  // rather than the builder, owns their hooks, context, state and lifecycle.
-  return createElement(SafeAreaProvider, { initialMetrics: initialWindowMetrics }, createElement(Counter));
+  return createElement(AppErrorBoundary, null, createElement(TaskProvider, null, createElement(ThemedApp)));
 }

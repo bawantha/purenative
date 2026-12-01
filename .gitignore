@@ -7,5 +7,6 @@ test-results/
 *.tgz
 *.tsbuildinfo
 .DS_Store
+work/
 apps/example/ios/
 apps/example/android/
