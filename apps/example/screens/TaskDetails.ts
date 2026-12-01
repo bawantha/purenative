@@ -10,11 +10,11 @@ import { ConfirmDialog, useControls } from '../ui';
 export default function TaskDetailsScreen({ navigation, route }: NativeStackScreenProps<RootStack, 'TaskDetails'>): ReactElement {
   const { store, document, saving, error } = useTasks();
   const { theme } = AppTheme.useTheme();
-  const { secondary, text, error: errorText } = useControls();
+  const { secondary, text, error: errorText, insets } = useControls();
   const [deleting, setDeleting] = useState(false);
   const task = document.tasks.find(item => item.id === route.params.id);
   if (!task) return Column([
-    text('This task is no longer here.'), secondary('Back to tasks', () => navigation.navigate('Tasks')),
+    text('This task is no longer here.'), secondary('Back to tasks', () => navigation.popTo('Tasks')),
   ]).fillMaxSize().center().spacing(16).padding(24).render();
   return Scroll([
     Column([
@@ -30,8 +30,8 @@ export default function TaskDetailsScreen({ navigation, route }: NativeStackScre
       Native(ConfirmDialog, {
         visible: deleting, title: 'Delete this task?', message: 'This task will be removed from this device. This cannot be undone.',
         confirmLabel: 'Confirm delete', busy: saving, onCancel: () => setDeleting(false),
-        onConfirm: () => { void store.remove(task.id).then(() => { setDeleting(false); navigation.navigate('Tasks'); }).catch(() => setDeleting(false)); },
+        onConfirm: () => { void store.remove(task.id).then(() => { setDeleting(false); navigation.popTo('Tasks'); }).catch(() => setDeleting(false)); },
       }),
     ]).spacing(22).fillMaxWidth().maxWidth(680).alignSelf('center'),
-  ]).flex().contentStyle({ padding: 24, paddingBottom: 48 }).background(theme.paper).render();
+  ]).flex().contentStyle({ padding: 24, paddingBottom: insets.bottom + 48 }).background(theme.paper).render();
 }

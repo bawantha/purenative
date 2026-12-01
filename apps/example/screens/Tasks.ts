@@ -10,7 +10,7 @@ import { ConfirmDialog, useControls } from '../ui';
 export default function TasksScreen({ navigation }: NativeStackScreenProps<RootStack, 'Tasks'>): ReactElement {
   const { store, document, status, error, saving } = useTasks();
   const { theme } = AppTheme.useTheme();
-  const { primary, secondary, text, error: errorText } = useControls();
+  const { primary, secondary, text, error: errorText, insets } = useControls();
   const [filter, setFilter] = useState<'all' | 'open' | 'done'>('all');
   const [resetting, setResetting] = useState(false);
   const tasks = document.tasks.filter(task => filter === 'all' || (filter === 'done' ? task.done : !task.done));
@@ -31,8 +31,7 @@ export default function TasksScreen({ navigation }: NativeStackScreenProps<RootS
     }),
   ]).fillMaxSize().center().padding(24).spacing(20).background(theme.paper).render();
 
-  return Column([
-    Column([
+  const header = Column([
       text('Your tasks').fontSize(30).bold().props({ accessibilityRole: 'header' }),
       text(`${open} open · ${document.tasks.length - open} done`).color(theme.muted)
         .props({ accessibilityLiveRegion: 'polite', testID: 'task-summary' }),
@@ -40,7 +39,10 @@ export default function TasksScreen({ navigation }: NativeStackScreenProps<RootS
         value === 'all' ? 'All' : value === 'open' ? 'Open' : 'Done', () => setFilter(value),
       ).key(value).flex().props({ accessibilityState: { selected: filter === value } })
         .borderWidth(filter === value ? 2 : 0).borderColor(theme.accent))).spacing(8).marginVertical(12),
-    ]).paddingHorizontal(24).paddingTop(24).spacing(8),
+    ]).paddingTop(24).spacing(8);
+
+  return Column([
+
     List(tasks, ({ item }) => Row([
       Pressable([
         text(item.title).bold().style({ textDecorationLine: item.done ? 'line-through' : 'none' }),
@@ -51,7 +53,7 @@ export default function TasksScreen({ navigation }: NativeStackScreenProps<RootS
       Switch(item.done, () => { void store.toggle(item.id).catch(() => {}); })
         .props({ accessibilityLabel: `Complete ${item.title}`, disabled: saving, trackColor: { true: theme.accent, false: theme.border } }),
     ]).alignItems('center').spacing(16).borderWidth(0).style({ borderBottomWidth: 1, borderBottomColor: theme.border }), item => item.id)
-      .flex().contentStyle({ paddingHorizontal: 24, paddingBottom: 20 })
+      .flex().header(header).contentStyle({ paddingHorizontal: 24, paddingBottom: 20 })
       .props({ keyboardShouldPersistTaps: 'handled', testID: 'task-list' })
       .empty(Column([text('No tasks here yet.').bold(), text('Add a task, or choose another filter.').color(theme.muted)])
         .spacing(8).paddingVertical(32)),
@@ -60,6 +62,6 @@ export default function TasksScreen({ navigation }: NativeStackScreenProps<RootS
       primary('Add task', () => navigation.navigate('NewTask')).disabled(saving).props({ testID: 'add-task' }),
       text(saving ? 'Saving…' : 'Saved on this device').fontSize(13).color(theme.muted)
         .props({ accessibilityLiveRegion: 'polite', testID: 'save-status' }),
-    ]).spacing(12).paddingHorizontal(24).paddingTop(12).paddingBottom(24),
+    ]).spacing(12).paddingHorizontal(24).paddingTop(12).paddingBottom(insets.bottom + 16),
   ]).fillMaxSize().maxWidth(760).alignSelf('center').background(theme.paper).render();
 }

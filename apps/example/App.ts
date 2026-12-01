@@ -39,9 +39,9 @@ function Navigation(): ReactElement {
   });
   return createElement(SafeAreaProvider, { initialMetrics: initialWindowMetrics },
     createElement(StatusBar, { barStyle: mode === 'dark' ? 'light-content' : 'dark-content' }),
-    createElement(NavigationContainer, {
+    createElement(NavigationContainer<RootStack>, {
       theme: navigationTheme, children: navigator,
-      linking: { prefixes: ['purenative://'], config: { screens: {
+      linking: { prefixes: ['purenative://'], config: { initialRouteName: 'Tasks', screens: {
         Tasks: '', NewTask: 'new', TaskDetails: 'task/:id', Settings: 'settings', Counter: 'counter',
       } } },
     }),

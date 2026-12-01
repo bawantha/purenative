@@ -11,7 +11,7 @@ import { useControls } from '../ui';
 export default function NewTaskScreen({ navigation }: NativeStackScreenProps<RootStack, 'NewTask'>): ReactElement {
   const { store, saving } = useTasks();
   const { theme } = AppTheme.useTheme();
-  const { primary, text, error: errorText } = useControls();
+  const { primary, text, error: errorText, insets } = useControls();
   const [title, setTitle] = useState('');
   const [notes, setNotes] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -20,7 +20,7 @@ export default function NewTaskScreen({ navigation }: NativeStackScreenProps<Roo
   const submit = async () => {
     if (!title.trim()) { setError('Enter a task title.'); titleRef.current?.focus(); return; }
     setError(null);
-    try { await store.add(title, notes); navigation.goBack(); }
+    try { await store.add(title, notes); navigation.popTo('Tasks'); }
     catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not save. Please try again.'); }
   };
   const field = TextField(title, setTitle).fontSize(17).color(theme.ink).padding(14)
@@ -47,6 +47,6 @@ export default function NewTaskScreen({ navigation }: NativeStackScreenProps<Roo
         primary(saving ? 'Saving task…' : 'Save task', () => { void submit(); }).disabled(saving).props({ testID: 'save-task' }),
         text('Your tasks stay on this device.').fontSize(13).color(theme.muted),
       ]).spacing(14).fillMaxWidth().maxWidth(680).alignSelf('center'),
-    ]).flex().contentStyle({ padding: 24, paddingBottom: 48 }).props({ keyboardShouldPersistTaps: 'handled' }),
+    ]).flex().contentStyle({ padding: 24, paddingBottom: insets.bottom + 48 }).props({ keyboardShouldPersistTaps: 'handled' }),
   ]).render();
 }

@@ -19,14 +19,10 @@ jobs:
     uses: ./.github/workflows/ci.yml
   native:
     uses: ./.github/workflows/native.yml
-  release:
+  prepare:
     needs: [check, native]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: npm
-    permissions:
-      contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -46,6 +42,24 @@ jobs:
           path: |
             work/release/*.tgz
             work/release/manifest.json
+  publish:
+    needs: prepare
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-release-candidate
+          path: work/release
       - name: Publish through npm trusted publishing
-        if: inputs.publish
         run: node scripts/publish-release.mjs --publish

@@ -56,3 +56,17 @@ test('offers explicit recovery without overwriting corrupted storage', async ({ 
   await page.getByRole('button', { name: 'Confirm reset', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Your tasks', exact: true })).toBeVisible();
 });
+
+test('a directly opened form returns home and its dialog fits a short viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await page.goto('/new');
+  await page.getByTestId('task-title').fill('Landscape task');
+  await page.getByTestId('save-task').click();
+  await expect(page.getByRole('heading', { name: 'Your tasks', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Open Landscape task', exact: true }).click();
+  await page.getByTestId('delete-task').click();
+  const dialog = page.getByRole('dialog', { name: 'Delete this task?' });
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Confirm delete', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Your tasks', exact: true })).toBeVisible();
+});
