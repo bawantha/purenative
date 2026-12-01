@@ -4,7 +4,7 @@
 
 A typed, immutable fluent interface for React Native. React owns components, hooks and lifecycle; React Native owns layout and native interaction. Consumers write ordinary `.ts` files with no custom compiler or additional native bridge from core.
 
-**Current version: 0.2.0-rc.1, a release candidate.** Source is public on [GitHub](https://github.com/bawantha/purenative). The npm package is not yet published. Stable-release requirements, including physical-device and assistive-technology checks, remain in the repository release-readiness record. This repository does not claim that green browser tests alone establish native production readiness.
+**Current version: 0.2.0-rc.1, a release candidate.** Source is public on [GitHub](https://github.com/bawantha/purenative). Published candidates use npm's `next` tag. Stable-release requirements, including physical-device and assistive-technology checks, remain in the repository release-readiness record. This repository does not claim that green browser tests alone establish native production readiness.
 
 “PureNative” and `purenative` remain provisional. A public npm lookup found no package on 1 December 2026, but that does not reserve the name or establish ownership or trademark clearance. The workspace and core remain `private: true`; release tooling changes only a staged package manifest after the appropriate checks.
 
@@ -21,6 +21,16 @@ export default function Counter() {
   ]).fillMaxSize().padding(24).spacing(16).center().render();
 }
 ```
+
+## Install a published candidate
+
+In an existing React Native 0.88 / React 19.3 application (or Expo SDK 58):
+
+```sh
+npm install purenative@next
+```
+
+Use the explicit `next` tag for a candidate; these versions have outstanding stable-release checks. React and React Native are peer dependencies supplied by the application. Consult the repository's compatibility record before adopting a different combination.
 
 ## Source and development
 

@@ -2,7 +2,7 @@
 
 ## 0.2.0-rc.1
 
-Release candidate; npm distribution is not yet published. Manual stable-release gates are recorded in `releases/readiness.json`.
+Release candidate on the `next` release track. Manual stable-release gates are recorded in `releases/readiness.json`.
 
 - Added controlled TextField and Switch, Image, Loading, Scroll, virtualized List, Modal, Pressable and a typed Native component wrapper.
 - Added React-context themes, native pressed-state style callbacks, logical spacing and size constraints.
@@ -11,6 +11,8 @@ Release candidate; npm distribution is not yet published. Manual stable-release 
 - Added isolated packed-package consumer checks, performance baselines, native validation workflows and reviewed dependency maintenance.
 - Added an upstream documentation watcher for Compose, SwiftUI and Flutter, with source links and deduplicated review issues.
 - Added release-candidate packaging, integrity-checked npm dry runs, a trusted-publishing workflow and stable-release evidence gates.
+- Required complete stable-release evidence and matching committed source before registry uploads; candidate preparation records archive integrity and source revision.
+- Kept form submission above native keyboards, placed title validation beside its field and checked task/status/deletion persistence across native app restarts.
 - Updated TypeScript to Expo's recommended 6.0 series and applied a scoped minimatch override for Expo fingerprinting, with fingerprint validation.
 
 ## 0.1.0

@@ -6,17 +6,18 @@ Candidate: **0.2.0-rc.1**. Local environment: macOS, Node 24.21.0 and npm 11.19.
 | --- | --- | --- |
 | `npm run check` | Passed | Builds, strict typing, unit/integration tests, maintenance tests, package checks, isolated consumer |
 | Vitest | 36 passed, 5 files | Original builder/lifecycle cases, controlled inputs, refs, keyed virtualized rows, native props, themes, immutable sharing, storage concurrency/recovery/limits and render-error recovery |
-| Maintenance tools | 4 passed | Stable Compose selection, canonical SwiftUI content digests, Flutter content isolation, review markers |
+| Maintenance and release tools | 9 passed | Stable Compose selection, canonical SwiftUI content digests, Flutter content isolation, review markers; mandatory stable gates, version/tag policy, archive integrity and publication source checks |
 | Independent consumer | Passed | Installs the tarball outside the workspace, checks ESM/CommonJS declarations, enforces one React copy, mounts a real React app and updates hook state |
-| Browser end-to-end | 8 passed | Actual Expo bundle; desktop and mobile counter, task creation/validation/persistence/completion/deletion, modal cancellation, saved appearance and corrupt-data recovery |
+| Browser end-to-end | 10 passed | Actual Expo bundle in installed Chrome; desktop and mobile counter, task creation/validation/persistence/completion/deletion, modal cancellation, saved appearance, corrupt-data recovery and direct form navigation in a 568×320 viewport |
 | Expo dependency compatibility | Passed before final release preparation; rechecked after example additions | Explicit SDK dependency alignment |
 | npm release preparation/dry run | Passed | Staged public manifest, archive integrity and explicit `next` tag; no upload |
 | Upstream source preview | Passed | Official Compose, SwiftUI and Flutter sources parsed successfully; no issues created by the local preview |
 | `npm audit` | 0 vulnerabilities | Scoped patched minimatch override applied; recheck at release time |
 | Expo fingerprinting | Passed | Generated a valid Android project fingerprint after the dependency override |
 | Workflow syntax | Passed | actionlint 1.7.12; native and release execution evidence is separate |
-| Native Android release app | In progress | Local native toolchain build; result must be recorded after completion |
-| Native iOS/Android CI | Configured; awaiting first run | Release-mode applications and the shared Maestro interaction flow |
+| Native Android release app | Passed locally | arm64 release APK built after native project regeneration, installed on the Pixel 10 emulator; shared flow including creation/status/deletion persistence across app restarts passed |
+| Native Android CI | Passed on the initial candidate; latest revision running | Linux x86_64 release APK and shared Maestro flow; initial evidence in run 46555464655 |
+| Native iOS CI | Release app built; interaction checks found issues | Earlier keyboard-dismiss step failed; a revised run saved a title missing its final character. Header updates were reduced and exact field assertions added; the complete rerun remains required |
 | Physical-device / VoiceOver / TalkBack / large-font / RTL acceptance | Outstanding | Versioned manual gates in `releases/readiness.json` |
 
 The Tasks story exercises real persisted data and native navigation: validate input → save locally → reload → open details → complete → cancel deletion → confirm deletion → reload again. Theme preferences survive reload. Invalid/future-schema data is not overwritten until the user explicitly resets it. Failed writes preserve the previous document, concurrent operations are serialized, and the writer respects the same task limit as the reader.
@@ -26,6 +27,8 @@ Screenshots from the successful browser run were opened and inspected for labels
 - [Tasks, desktop](images/tasks-desktop.png)
 - [Tasks, mobile browser](images/tasks-mobile.png)
 - [Settings, dark mobile browser](images/settings-dark-mobile.png)
+
+The Android form now includes a header Save action above the keyboard and validation beside its title field. Local native captures were inspected for the [form](images/new-task-android.png), [task list](images/tasks-android.png) and [details](images/task-details-android.png); native logs and screenshots remain separate from browser evidence.
 
 ## Construction benchmark
 
@@ -45,6 +48,6 @@ The initial MVP reported three moderate entries propagating one minimatch adviso
 
 ## Publication and remaining scope
 
-Source is public on [GitHub](https://github.com/bawantha/purenative). The npm candidate was prepared and dry-run inspected; npm account authentication is not present on this machine and no registry upload has occurred. Registry lookup did not find a public `purenative` package, but naming/ownership clearance is still outstanding.
+Source is public on [GitHub](https://github.com/bawantha/purenative). The npm candidate was prepared and dry-run inspected. npm account authentication is now verified; no registry upload has occurred. Registry lookup did not find a public `purenative` package, but naming/ownership clearance is still outstanding.
 
 Native bundle export, emulator/simulator interaction, physical-device QA and accessibility sign-off are distinct checks. Pending entries above must not be represented as passed. Stable publication is deliberately gated by `releases/readiness.json`.

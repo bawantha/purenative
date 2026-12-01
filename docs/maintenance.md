@@ -21,7 +21,7 @@ npm run upstream:preview
 
 ## Native checks
 
-`Native validation` builds release-mode example apps on Linux/Android and macOS/iOS, then runs the same Maestro flow on both platforms. The flow exercises input validation, persisted task creation/completion/deletion, modal cancellation, saved theme preferences and the counter. Reports and screenshots are uploaded as CI artifacts. These are validation builds, not app-store-signed distribution binaries.
+`Native validation` builds release-mode example apps on Linux/Android and macOS/iOS, then runs the same Maestro flow on both platforms. The flow exercises input validation, task creation/completion/deletion across app restarts, modal cancellation, saved theme preferences and the counter. Reports, command logs and screenshots are uploaded as CI artifacts. These are validation builds, not app-store-signed distribution binaries. Runtime, native build and flow changes trigger this workflow; documentation and release-tool-only changes do not start new native builds. The release workflow always calls both native jobs.
 
 Local setup requires the platform toolchain and an emulator/simulator. The generated native projects are ignored by Git.
 
@@ -34,7 +34,7 @@ work/tooling/maestro/bin/maestro test .maestro/smoke.yaml
 
 ## npm release
 
-Core stays `private: true` in source. `release:prepare` stages the already built package, removes that flag and development scripts from the staged manifest, and records a checksum and an explicit dist-tag. It does not upload anything. Prereleases use `next`; stable releases use `latest` and require approved manual evidence. The root workspace and example remain private.
+Core stays `private: true` in source. `release:prepare` rebuilds and stages the package, removes that flag and development scripts from the staged manifest, and records a checksum, source commit, working-tree status and an explicit dist-tag. It does not upload anything. Prereleases use `next`; stable releases use `latest` and require every mandatory manual gate, with evidence. Missing gates fail closed. The root workspace and example remain private.
 
 ```sh
 npm ci
@@ -43,7 +43,7 @@ npm run release:prepare
 node scripts/publish-release.mjs
 ```
 
-The last command is an npm dry run. Inspect `work/release/manifest.json` and the tarball. After the intended name, account and release checks are settled, `node scripts/publish-release.mjs --publish` uploads that exact verified archive using npm authentication. Do not paste access tokens into source or chat.
+The last command is an npm dry run. Inspect `work/release/manifest.json` and the tarball. A dry run can inspect uncommitted work. An actual upload requires committed, clean source matching the archive; CI also verifies the checked main commit. After the intended name, account and release checks are settled, `node scripts/publish-release.mjs --publish` uploads that exact verified archive using npm authentication. Do not paste access tokens into source or chat.
 
 The GitHub `Prepare or publish npm release` workflow reruns web/package checks and both native jobs before staging a release. It defaults to dry-run behavior. Its publication job uses the `npm` environment and OIDC trusted publishing, restricted to `main`. Configure the environment's reviewers and npm's trusted publisher settings in the owning accounts before enabling an upload. No token is stored in this repository.
 

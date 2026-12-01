@@ -13,15 +13,28 @@ appId: com.bawantha.purenative.example
 - tapOn:
     id: task-title
 - inputText: NativeSmokeTask
+- assertVisible:
+    id: task-title
+    text: NativeSmokeTask
 - tapOn:
     id: task-notes
 - inputText: Tested on a native device
+- assertVisible:
+    id: task-notes
+    text: Tested on a native device
 - tapOn:
     id: save-task-header
+- assertVisible: Open NativeSmokeTask
+- stopApp
+- launchApp
 - tapOn: Open NativeSmokeTask
 - assertVisible: Tested on a native device
 - takeScreenshot: task-details
 - tapOn: Task complete
+- assertVisible: Completed
+- stopApp
+- launchApp
+- tapOn: Open NativeSmokeTask
 - assertVisible: Completed
 - tapOn:
     id: delete-task
@@ -31,6 +44,10 @@ appId: com.bawantha.purenative.example
     id: delete-task
 - tapOn: Confirm delete
 - assertVisible: Your tasks
+- stopApp
+- launchApp
+- assertVisible: Your tasks
+- assertNotVisible: Open NativeSmokeTask
 - tapOn: Settings
 - tapOn:
     id: dark-mode

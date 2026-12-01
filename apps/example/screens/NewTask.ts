@@ -40,9 +40,11 @@ export default function NewTaskScreen({ navigation }: NativeStackScreenProps<Roo
     catch (cause) { if (mounted.current) setError(cause instanceof Error ? cause.message : 'Could not save. Please try again.'); }
     finally { submitting.current = false; }
   }, [navigation, notes, saving, store, title]);
+  const latestSubmit = useRef(submit);
+  useLayoutEffect(() => { latestSubmit.current = submit; }, [submit]);
   useLayoutEffect(() => {
-    navigation.setOptions({ headerRight: () => Native(SaveTaskAction, { saving, onPress: () => { void submit(); } }).render() });
-  }, [navigation, saving, submit]);
+    navigation.setOptions({ headerRight: () => Native(SaveTaskAction, { saving, onPress: () => { void latestSubmit.current(); } }).render() });
+  }, [navigation, saving]);
   const field = TextField(title, setTitle).fontSize(17).color(theme.ink).padding(14)
     .borderWidth(1).borderColor(titleError ? theme.error : theme.border).cornerRadius(10).background(theme.surface);
   return Native(KeyboardAvoidingView, {
