@@ -1,6 +1,5 @@
 import { createElement } from 'react';
 import type { ReactElement } from 'react';
-import { StatusBar } from 'react-native';
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context';
@@ -35,10 +34,9 @@ function Navigation(): ReactElement {
     createElement(Stack.Screen<'Counter'>, { key: 'Counter', name: 'Counter', component: Counter, options: { title: 'Counter demo' } }),
   ];
   const navigator = createElement(Stack.Navigator, {
-    screenOptions: { contentStyle: { backgroundColor: theme.paper } }, children: screens,
+    screenOptions: { contentStyle: { backgroundColor: theme.paper }, statusBarStyle: mode === 'dark' ? 'light' : 'dark' }, children: screens,
   });
   return createElement(SafeAreaProvider, { initialMetrics: initialWindowMetrics },
-    createElement(StatusBar, { barStyle: mode === 'dark' ? 'light-content' : 'dark-content' }),
     createElement(NavigationContainer<RootStack>, {
       theme: navigationTheme, children: navigator,
       linking: { prefixes: ['purenative://'], config: { initialRouteName: 'Tasks', screens: {

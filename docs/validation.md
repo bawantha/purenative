@@ -29,7 +29,7 @@ Screenshots from the successful browser run were opened and inspected for labels
 - [Tasks, mobile browser](images/tasks-mobile.png)
 - [Settings, dark mobile browser](images/settings-dark-mobile.png)
 
-The Android form now includes a header Save action above the keyboard and validation beside its title field. Local native captures were inspected for the [form](images/new-task-android.png), [task list](images/tasks-android.png) and [details](images/task-details-android.png); native logs and screenshots remain separate from browser evidence. The CI-built iOS release app was also installed locally; its [task list](images/tasks-ios.png), [form](images/new-task-ios.png) and [dark settings](images/settings-dark-ios.png) were inspected. A counter-screen status-bar override was removed after inspection found dark status text over the dark navigation header.
+The Android form now includes a header Save action above the keyboard and validation beside its title field. Local native captures were inspected for the [form](images/new-task-android.png), [task list](images/tasks-android.png) and [details](images/task-details-android.png); native logs and screenshots remain separate from browser evidence. The CI-built iOS release app was also installed locally; its [task list](images/tasks-ios.png), [form](images/new-task-ios.png) and [dark settings](images/settings-dark-ios.png) were inspected. Native-stack now sets the status-bar foreground for every route from the selected theme; the [counter screenshot](images/counter-ios.png) verifies white status text over the dark header. The corrected local iOS flow passed after rebundling the CI-built release app with this navigation change.
 
 ## Construction benchmark
 
