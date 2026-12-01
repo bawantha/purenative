@@ -19,6 +19,10 @@ npm run check:automation
 npm run upstream:preview
 ```
 
+## Repository controls
+
+The main branch requires a pull request, an up-to-date passing `check` from GitHub Actions, and resolved review conversations. Force pushes and branch deletion are disabled, including for the administrator. This is the current sole-maintainer policy; review requirements can increase when a backup maintainer joins. The release workflow separately requires successful Android and iOS jobs before package preparation or upload.
+
 ## Native checks
 
 `Native validation` builds release-mode example apps on Linux/Android and macOS/iOS, then runs the same Maestro flow on both platforms. The flow exercises input validation, task creation/completion/deletion across app restarts, modal cancellation, saved theme preferences and the counter. Reports, command logs and screenshots are uploaded as CI artifacts. These are validation builds, not app-store-signed distribution binaries. Runtime, native build and flow changes trigger this workflow; documentation and release-tool-only changes do not start new native builds. The release workflow always calls both native jobs.

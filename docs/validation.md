@@ -16,9 +16,9 @@ Candidate: **0.2.0-rc.1**. Local environment: macOS, Node 24.21.0 and npm 11.19.
 | Expo fingerprinting | Passed | Generated a valid Android project fingerprint after the dependency override |
 | Workflow syntax | Passed | actionlint 1.7.12; native and release execution evidence is separate |
 | Native Android release app | Passed locally | arm64 release APK built after native project regeneration, installed on the Pixel 10 emulator; shared flow including creation/status/deletion persistence across app restarts passed |
-| Native Android CI | Passed on the initial candidate; latest revision running | Linux x86_64 release APK and shared Maestro flow; initial evidence in run 46555464655 |
+| Native Android CI | Passed for runtime revision `5945187` | Linux x86_64 release APK and complete shared Maestro flow, including restart persistence; [run 46568493803](https://github.com/bawantha/purenative/actions/runs/46568493803) |
 | Native iOS release application | Passed locally using the CI-built release app | iPhone 17 Pro simulator, iOS 26.5; full task, restart, theme and counter flow passed after matching the counter accessibility label |
-| Native iOS CI | Task flows passed; final selector corrected, rerun pending | Run 46563973318 passed exact input and task/theme persistence; its counter assertion searched for visible text instead of the native accessibility label. Screenshot showed the correct count; the corrected full flow passed locally |
+| Native iOS CI | Passed for runtime revision `5945187` | Release app on the iPhone simulator; exact text entry, task/status/deletion persistence, modal cancellation, saved appearance and counter assertions passed in [run 46568493803](https://github.com/bawantha/purenative/actions/runs/46568493803) |
 | Physical-device / VoiceOver / TalkBack / large-font / RTL acceptance | Outstanding | Versioned manual gates in `releases/readiness.json` |
 
 The Tasks story exercises real persisted data and native navigation: validate input → save locally → reload → open details → complete → cancel deletion → confirm deletion → reload again. Theme preferences survive reload. Invalid/future-schema data is not overwritten until the user explicitly resets it. Failed writes preserve the previous document, concurrent operations are serialized, and the writer respects the same task limit as the reader.
@@ -29,7 +29,7 @@ Screenshots from the successful browser run were opened and inspected for labels
 - [Tasks, mobile browser](images/tasks-mobile.png)
 - [Settings, dark mobile browser](images/settings-dark-mobile.png)
 
-The Android form now includes a header Save action above the keyboard and validation beside its title field. Local native captures were inspected for the [form](images/new-task-android.png), [task list](images/tasks-android.png) and [details](images/task-details-android.png); native logs and screenshots remain separate from browser evidence. The CI-built iOS release app was also installed locally; its [task list](images/tasks-ios.png), [form](images/new-task-ios.png) and [dark settings](images/settings-dark-ios.png) were inspected. A counter-screen status-bar override was removed after inspection found dark status text over the dark navigation header.
+The Android form now includes a header Save action above the keyboard and validation beside its title field. Local native captures were inspected for the [form](images/new-task-android.png), [task list](images/tasks-android.png) and [details](images/task-details-android.png); native logs and screenshots remain separate from browser evidence. The CI-built iOS release app was also installed locally; its [task list](images/tasks-ios.png), [form](images/new-task-ios.png) and [dark settings](images/settings-dark-ios.png) were inspected. Native-stack now sets the status-bar foreground for every route from the selected theme; the [counter screenshot](images/counter-ios.png) verifies white status text over the dark header. The corrected local iOS flow passed after rebundling the CI-built release app with this navigation change.
 
 ## Construction benchmark
 
@@ -46,6 +46,10 @@ This measures description construction and React element creation. It excludes n
 ## Dependency advisory resolution
 
 The initial MVP reported three moderate entries propagating one minimatch advisory through Expo fingerprinting. A scoped `@expo/fingerprint` override now selects minimatch 11.0.1. After `npm update minimatch`, `npm audit` reported zero vulnerabilities, the dependency tree was valid and Expo fingerprint generation passed. No forced SDK downgrade was used.
+
+## Runtime revision and hosted checks
+
+The candidate runtime source is `59451873d73237dbcb7498507a39aba6ecdcb30d`. Its [web/package CI](https://github.com/bawantha/purenative/actions/runs/46568493845) passed. Its [native matrix](https://github.com/bawantha/purenative/actions/runs/46568493803) records the final Android/iOS results. Validation documentation may advance independently of that runtime revision.
 
 ## Publication and remaining scope
 
