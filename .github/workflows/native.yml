@@ -2,7 +2,9 @@ name: Native validation
 on:
   push:
     branches: [main]
+    paths-ignore: ['**/*.md', 'docs/**', 'LICENSE']
   pull_request:
+    paths-ignore: ['**/*.md', 'docs/**', 'LICENSE']
   workflow_dispatch:
   workflow_call:
 
@@ -53,7 +55,7 @@ jobs:
           script: |
             mkdir -p work/native
             adb install -r apps/example/android/app/build/outputs/apk/release/app-release.apk
-            work/tooling/maestro/bin/maestro test .maestro/smoke.yaml --format junit --output work/native/android.xml
+            work/tooling/maestro/bin/maestro test .maestro/smoke.yaml --format junit --output work/native/android.xml --test-output-dir work/native/android-flow
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -94,7 +96,7 @@ jobs:
       - run: bash scripts/install-maestro.sh
       - run: |
           mkdir -p work/native
-          work/tooling/maestro/bin/maestro --device "$PURENATIVE_SIMULATOR_ID" test .maestro/smoke.yaml --format junit --output work/native/ios.xml
+          work/tooling/maestro/bin/maestro --device "$PURENATIVE_SIMULATOR_ID" test .maestro/smoke.yaml --format junit --output work/native/ios.xml --test-output-dir work/native/ios-flow
       - uses: actions/upload-artifact@v4
         if: always()
         with:

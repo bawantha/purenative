@@ -3,22 +3,24 @@ appId: com.bawantha.purenative.example
 - launchApp:
     clearState: true
 - assertVisible: Your tasks
+- takeScreenshot: tasks
 - tapOn:
     id: add-task
 - tapOn:
-    id: save-task
+    id: save-task-header
 - assertVisible: Enter a task title.
+- takeScreenshot: new-task-validation
 - tapOn:
     id: task-title
 - inputText: NativeSmokeTask
 - tapOn:
     id: task-notes
 - inputText: Tested on a native device
-- hideKeyboard
 - tapOn:
-    id: save-task
+    id: save-task-header
 - tapOn: Open NativeSmokeTask
 - assertVisible: Tested on a native device
+- takeScreenshot: task-details
 - tapOn: Task complete
 - assertVisible: Completed
 - tapOn:
@@ -33,6 +35,7 @@ appId: com.bawantha.purenative.example
 - tapOn:
     id: dark-mode
 - assertVisible: 'Appearance: dark'
+- takeScreenshot: settings-dark
 - stopApp
 - launchApp
 - tapOn: Settings
@@ -43,4 +46,4 @@ appId: com.bawantha.purenative.example
 - assertVisible: '1'
 - tapOn: Reset
 - assertVisible: '0'
-- takeScreenshot: work/native/counter
+- takeScreenshot: counter

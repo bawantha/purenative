@@ -61,7 +61,7 @@ test('a directly opened form returns home and its dialog fits a short viewport',
   await page.setViewportSize({ width: 568, height: 320 });
   await page.goto('/new');
   await page.getByTestId('task-title').fill('Landscape task');
-  await page.getByTestId('save-task').click();
+  await page.getByTestId('save-task-header').click();
   await expect(page.getByRole('heading', { name: 'Your tasks', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Open Landscape task', exact: true }).click();
   await page.getByTestId('delete-task').click();
