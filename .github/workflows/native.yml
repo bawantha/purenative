@@ -30,16 +30,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - run: npm ci
       - run: npm run build
       - run: node scripts/prepare-native.mjs android
@@ -65,7 +65,7 @@ jobs:
             mkdir -p work/native
             adb install -r apps/example/android/app/build/outputs/apk/release/app-release.apk
             work/tooling/maestro/bin/maestro test .maestro/smoke.yaml --format junit --output work/native/android.xml --test-output-dir work/native/android-flow
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: android-native-evidence
@@ -78,12 +78,12 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
@@ -93,7 +93,7 @@ jobs:
       - name: Identify Xcode cache
         id: ios_cache_key
         run: echo "xcode=$(xcodebuild -version | shasum -a 256 | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         id: ios_cache
         with:
           path: |
@@ -117,7 +117,7 @@ jobs:
         if: steps.ios_cache.outputs.cache-hit != 'true'
         timeout-minutes: 3
         continue-on-error: true
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             ~/Library/Caches/CocoaPods
@@ -135,7 +135,7 @@ jobs:
         run: |
           mkdir -p work/native
           work/tooling/maestro/bin/maestro --device "$PURENATIVE_SIMULATOR_ID" test .maestro/smoke.yaml --format junit --output work/native/ios.xml --test-output-dir work/native/ios-flow
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ios-native-evidence
