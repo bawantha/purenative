@@ -19,6 +19,6 @@ Core has no Expo dependency or added native bridge. Existing React components, r
 
 The example uses React Navigation native-stack, native Screens, safe-area-context and AsyncStorage. Those are example dependencies, not core peers. Expo's compatibility check runs in CI. Keep React, React Native and Expo updates coordinated.
 
-The scoped minimatch 11.0.1 override fixes the reported Expo fingerprinting advisory. `createFingerprintAsync` was exercised after the override; revalidate that tool and remove the override once upstream adopts a compatible patched dependency. Do not use a forced SDK downgrade to address it.
+The scoped minimatch 11.0.8 override addresses the reported Expo fingerprinting dependency advisories, including [quadratic wildcard compilation](https://github.com/advisories/GHSA-cf2h-pxjq-68xw) and [literal escaping](https://github.com/advisories/GHSA-c859-jr93-m5j4). `createFingerprintAsync` was exercised after the override; revalidate that tool and remove the override once upstream adopts a compatible patched dependency. Do not use a forced SDK downgrade to address it.
 
 Native simulator/emulator workflows and browser checks are distinct. A successful platform export only proves bundling. Physical device, screen-reader, large-font and right-to-left sign-offs remain explicit stable-release requirements in `releases/readiness.json`. Consult `docs/validation.md` for actual run results; this support target is not evidence that every gate has passed.

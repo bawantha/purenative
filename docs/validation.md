@@ -45,7 +45,7 @@ This measures description construction and React element creation. It excludes n
 
 ## Dependency advisory resolution
 
-The initial MVP reported three moderate entries propagating one minimatch advisory through Expo fingerprinting. A scoped `@expo/fingerprint` override now selects minimatch 11.0.1. After `npm update minimatch`, `npm audit` reported zero vulnerabilities, the dependency tree was valid and Expo fingerprint generation passed. No forced SDK downgrade was used.
+The initial MVP reported three moderate entries propagating one minimatch advisory through Expo fingerprinting. The final 2 December scan found newly recorded advisories affecting the previous minimatch 11.0.1 override. The scoped `@expo/fingerprint` override now selects minimatch 11.0.8, addressing [quadratic compilation](https://github.com/advisories/GHSA-cf2h-pxjq-68xw) and [literal escaping](https://github.com/advisories/GHSA-c859-jr93-m5j4). After the update, full `npm audit` reported zero vulnerabilities, the dependency tree was valid and Android fingerprint generation passed with 19 sources. No forced SDK downgrade was used.
 
 ## Runtime revision and hosted checks
 
