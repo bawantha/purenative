@@ -4,6 +4,8 @@
 
 Dependabot checks npm packages and GitHub Actions weekly. React, React Native, Expo, native example integrations and React types are grouped so compatibility is reviewed together. CI includes Expo's dependency check; a grouped PR is not proof that versions are compatible. There is no automatic merge policy enabled.
 
+The required `check` also runs a full npm dependency audit and fails on known high or critical advisories. The same web/package workflow runs weekly and can be dispatched manually, so newly recorded advisories can be detected between code changes. The release workflow reuses this check before package preparation or upload. Lower-severity findings remain visible for review.
+
 Support a documented set of validated combinations. Review runtime/native updates, peer range changes and any change to public behavior. A backup maintainer still needs to be appointed; repository ownership currently belongs to `@bawantha`.
 
 ## Framework research
@@ -46,6 +48,8 @@ npm run check
 npm run release:prepare
 node scripts/publish-release.mjs
 ```
+
+Actual uploads also wait for public metadata, the expected tag and matching downloaded bytes. Processing timeouts only retry reads; use `node scripts/verify-registry.mjs` to check again without republishing. The report records npm's initial prerelease/default-tag alias; stable-version evidence remains required.
 
 The last command is an npm dry run. Inspect `work/release/manifest.json` and the tarball. A dry run can inspect uncommitted work. An actual upload requires committed, clean source matching the archive; CI also verifies the checked main commit. After the intended name, account and release checks are settled, `node scripts/publish-release.mjs --publish` uploads that exact verified archive using npm authentication. Do not paste access tokens into source or chat.
 

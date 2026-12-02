@@ -6,6 +6,7 @@
 - Updated workspace, isolated-consumer and release checks for scoped packages. The core runtime API is unchanged from rc.1.
 - Patched the scoped Expo fingerprinting minimatch override to 11.0.8 for newly recorded dependency advisories; revalidated fingerprint generation and the full dependency audit.
 - Recorded the final rc.1 native validation and public GitHub prerelease; stable-release manual checks remain outstanding.
+- Added post-publication registry/archive verification, processing retries and bootstrap-tag reporting, plus a scheduled dependency audit that blocks high or critical advisories.
 
 ## 0.2.0-rc.1
 

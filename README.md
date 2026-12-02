@@ -24,6 +24,8 @@ export default function Counter() {
 
 ## Install a published candidate
 
+Available on [npm](https://www.npmjs.com/package/@bawantharajapaksha/purenative), with source and application previews in the [GitHub prerelease](https://github.com/bawantha/purenative/releases/tag/v0.2.0-rc.2). npm also retains `latest` as an alias for this first publication; **RC2 remains a prerelease**, including default installs.
+
 In a React Native 0.88 / React 19.3 application (or Expo SDK 58):
 
 ```sh

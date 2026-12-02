@@ -1,12 +1,12 @@
 # Release-candidate validation — 2 December 2026
 
-Current candidate: **@bawantharajapaksha/purenative 0.2.0-rc.2**. This changes the npm identity and consumer imports after the unscoped registry name was rejected; the core runtime API is unchanged from rc.1. The scoped rc.2 package passed the local build, strict types, 36 unit/integration cases, 9 maintenance/release-policy cases, independent installed-package consumer and 10 browser cases. The native results below record rc.1 source `7a28026`; rc.2 must also pass its own CI before publication. Local environment: macOS, Node 24.21.0 and npm 11.19.0. Expo 58.1, React Native 0.88.1, React 19.3.0 and TypeScript 6.0.3. See the lockfile and [compatibility.md](compatibility.md).
+Current candidate: **@bawantharajapaksha/purenative 0.2.0-rc.2**. This changes the npm identity and consumer imports after the unscoped registry name was rejected; the core runtime API is unchanged from rc.1. The scoped rc.2 package passed the local build, strict types, 36 unit/integration cases, 9 maintenance/release-policy cases, independent installed-package consumer and 10 browser cases. The complete native matrix also passed on rc.2 source `60c8ca9`; details are recorded below. Local environment: macOS, Node 24.21.0 and npm 11.19.0. Expo 58.1, React Native 0.88.1, React 19.3.0 and TypeScript 6.0.3. See the lockfile and [compatibility.md](compatibility.md).
 
 | Check | Most recent local result | Scope |
 | --- | --- | --- |
 | `npm run check` | Passed | Builds, strict typing, unit/integration tests, maintenance tests, package checks, isolated consumer |
 | Vitest | 36 passed, 5 files | Original builder/lifecycle cases, controlled inputs, refs, keyed virtualized rows, native props, themes, immutable sharing, storage concurrency/recovery/limits and render-error recovery |
-| Maintenance and release tools | 9 passed | Stable Compose selection, canonical SwiftUI content digests, Flutter content isolation, review markers; mandatory stable gates, version/tag policy, archive integrity and publication source checks |
+| Maintenance and release tools | 13 passed (9 at release, 4 added after publication) | Stable Compose selection, canonical SwiftUI content digests, Flutter content isolation, review markers; mandatory stable gates, version/tag policy, archive integrity and publication source checks; public propagation, downloaded bytes, bootstrap aliases and processing timeouts |
 | Independent consumer | Passed | Installs the tarball outside the workspace, checks ESM/CommonJS declarations, enforces one React copy, mounts a real React app and updates hook state |
 | Browser end-to-end | 10 passed | Actual Expo bundle in installed Chrome; desktop and mobile counter, task creation/validation/persistence/completion/deletion, modal cancellation, saved appearance, corrupt-data recovery and direct form navigation in a 568×320 viewport |
 | Expo dependency compatibility | Passed before final release preparation; rechecked after example additions | Explicit SDK dependency alignment |
@@ -15,13 +15,15 @@ Current candidate: **@bawantharajapaksha/purenative 0.2.0-rc.2**. This changes t
 | `npm audit` | 0 vulnerabilities | Scoped patched minimatch override applied; recheck at release time |
 | Expo fingerprinting | Passed | Generated a valid Android project fingerprint after the dependency override |
 | Workflow syntax | Passed | actionlint 1.7.12; native and release execution evidence is separate |
-| Native Android release app | Passed locally | arm64 release APK built after native project regeneration, installed on the Pixel 10 emulator; shared flow including creation/status/deletion persistence across app restarts passed |
-| Native Android CI | Passed on release commit `7a28026` | Linux x86_64 release APK and full shared Maestro flow; [verified native matrix](https://github.com/bawantha/purenative/actions/runs/46769162865). The local arm64 preview also passed the complete flow |
-| Native iOS release application | Passed locally using the CI-built release app | iPhone 17 Pro simulator, iOS 26.5; full task, restart, theme and counter flow passed after matching the counter accessibility label |
-| Native iOS CI | Passed on release commit `7a28026` | iPhone 17 Pro / iOS 26.4 release app, including exact text entry, restart persistence, modals, saved appearance and the counter; [verified native matrix](https://github.com/bawantha/purenative/actions/runs/46769162865) |
+| Native Android release app | Passed locally for rc.2 in 57.4 seconds | arm64 release APK, build 3, installed on the local API 37 Pixel 10 emulator; full shared flow passed. Two earlier local attempts failed on input focus; see the qualification below |
+| Native Android CI | Passed on rc.2 source `60c8ca9` | Linux x86_64 release APK on a clean API 35 emulator and full shared Maestro flow; [verified native matrix](https://github.com/bawantha/purenative/actions/runs/46775806699) |
+| Native iOS local baseline | Passed for rc.1 | iPhone 17 Pro / iOS 26.5; rc.2 is covered separately by the fresh CI build and flow below |
+| Native iOS CI | Passed on rc.2 source `60c8ca9` in 174.3 seconds | iPhone 17 Pro / iOS 26.4, release build 3; exact text entry, restart persistence, modals, saved appearance and counter; [verified native matrix](https://github.com/bawantha/purenative/actions/runs/46775806699) |
 | Physical-device / VoiceOver / TalkBack / large-font / RTL acceptance | Outstanding | Versioned manual gates in `releases/readiness.json` |
 
 The Tasks story exercises real persisted data and native navigation: validate input → save locally → reload → open details → complete → cancel deletion → confirm deletion → reload again. Theme preferences survive reload. Invalid/future-schema data is not overwritten until the user explicitly resets it. Failed writes preserve the previous document, concurrent operations are serialized, and the writer respects the same task limit as the reader.
+
+The local API 37 emulator produced intermittent text-entry focus failures: one attempt split a title across two fields, and another put notes into the title field. The unchanged flow later passed in 57.4 seconds; the separate, clean API 35 CI flow also passed. The cause of the local focus changes was not established. Logs and failure screenshots were retained, and physical-device/keyboard acceptance remains outstanding. The emulator's hardware-keyboard IME setting was checked and restored to its original value.
 
 Screenshots from the successful browser run were opened and inspected for labels, actual content, clipping, theme consistency and horizontal overflow:
 
@@ -49,10 +51,14 @@ The initial MVP reported three moderate entries propagating one minimatch adviso
 
 ## Runtime revision and hosted checks
 
-The release source is `7a28026182caceb0cefa7aab898aba6f7e79290c`, the merge of verified commit `502f7d12133bb2ad3a6081b82f3f74f79b467044`. Both commits have Git tree `f14166ce4634a63f0947c7f96319ae98951cdc77`. The [web/package CI](https://github.com/bawantha/purenative/actions/runs/46769163555) and [native matrix](https://github.com/bawantha/purenative/actions/runs/46769162865) passed on the release commit. Validation documentation may advance independently of the release revision.
+The rc.2 release source is `60c8ca91707aead178f2fe6ca3dc7a62bb6ec260`, reviewed in [PR 11](https://github.com/bawantha/purenative/pull/11) and merged as `65fabfce85840692b52609e7d677a0a7ba656335`. Both commits have Git tree `9fb351d02049d62ac8c8041c16f1e95bc46ad92f`. The [web/package CI](https://github.com/bawantha/purenative/actions/runs/46775806694) and [Android/iOS matrix](https://github.com/bawantha/purenative/actions/runs/46775806699) passed on the exact release source. Package archive, source ZIP and release manifest identify that revision. Validation documentation may advance independently of the frozen release revision.
 
 ## Publication and remaining scope
 
-Source and the [0.2.0-rc.1 prerelease](https://github.com/bawantha/purenative/releases/tag/v0.2.0-rc.1) are public on GitHub. The release includes the installable package archive, source archive, integrity manifest, SHA-256 checksums, an arm64-v8a Android validation APK and an iOS simulator application. The package was prepared and dry-run inspected. npm account sign-in and two-factor authentication are verified; the fresh per-upload approval succeeded, then npm rejected `purenative` with E403 because it is too similar to the existing `pure-native` package. No npm package was uploaded. The next candidate uses the owning account scope `@bawantharajapaksha/purenative`; its registry upload and final project naming acceptance remain outstanding.
+The [0.2.0-rc.2 GitHub prerelease](https://github.com/bawantha/purenative/releases/tag/v0.2.0-rc.2) and [npm package](https://www.npmjs.com/package/@bawantharajapaksha/purenative) are public. Registry metadata, the `next` dist-tag and the downloaded archive's SHA-512 integrity were verified against the frozen release manifest. Registry ownership lists `bawantharajapaksha`. The release includes package/source archives, an integrity manifest, a registry verification report, SHA-256 checksums, the arm64 Android preview and the tested iOS simulator app.
+
+npm rejected the original unscoped name as too similar to `pure-native`. The scoped upload was accepted, then took several minutes to become publicly available. npm also assigned `latest` to this first publication despite the explicit `next` upload; authenticated removal was rejected with HTTP 400. Both tags currently select **0.2.0-rc.2**, which remains a prerelease. This is recorded as `prereleaseIsDefault` in the verification report, not as stable-release acceptance. See [release operation](releasing.md) for the registry behavior and read-only verification command.
+
+Post-publication tooling adds four focused propagation/integrity/alias/timeout tests, a public-download verification step for future uploads and a weekly dependency audit that blocks the required CI check on high or critical advisories. The library archive remains the frozen rc.2 artifact.
 
 Native bundle export, emulator/simulator interaction, physical-device QA and accessibility sign-off are distinct checks. Pending entries above must not be represented as passed. Stable publication is deliberately gated by `releases/readiness.json`.

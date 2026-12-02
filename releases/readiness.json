@@ -5,7 +5,7 @@
   "manualChecks": {
     "physicalIosAndAndroid": {
       "approved": false,
-      "evidence": "Physical-device QA is still required before a stable release."
+      "evidence": "Physical-device QA, including keyboard/IME and focus behavior, is still required. Local API 37 Maestro input-focus failures were intermittent; the unchanged flow and clean API 35 CI passed."
     },
     "voiceOverAndTalkBack": {
       "approved": false,
@@ -17,7 +17,7 @@
     },
     "nameAndPackageOwnership": {
       "approved": false,
-      "evidence": "npm rejected the unscoped name as too similar to pure-native. The candidate uses the owning account scope; registry publication and final project naming acceptance remain outstanding."
+      "evidence": "The scoped package @bawantharajapaksha/purenative was published and registry ownership verified as bawantharajapaksha. Final project naming acceptance remains outstanding."
     }
   }
 }

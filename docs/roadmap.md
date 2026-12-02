@@ -13,9 +13,9 @@ Decision accepted on 1 December 2026: PureNative will provide a stable, JSX-free
 
 ## Current implementation
 
-Version 0.2.0-rc.1 includes the expanded native controls, Native interoperability, context themes, pressed-state styling, immutable snapshot sharing and the local-first Tasks example. Unit, browser, packed-consumer and construction benchmark checks are implemented. Native Android/iOS release-build and Maestro workflows are configured. Consult [validation.md](validation.md) for actual results.
+Version 0.2.0-rc.1 introduced the expanded native controls, Native interoperability, context themes, pressed-state styling, immutable snapshot sharing and the local-first Tasks example. Unit, browser, packed-consumer and construction benchmark checks are implemented. Native Android/iOS release-build and Maestro workflows are configured. Consult [validation.md](validation.md) for actual results.
 
-Weekly Dependabot updates, an official-source upstream watcher and integrity-checked release preparation are implemented. They do not automatically merge API changes or publish npm packages. Registry authentication, trusted-publisher setup, a backup maintainer and manual stable-release evidence remain outside the completed code.
+Weekly Dependabot updates, an official-source upstream watcher and integrity-checked release preparation are implemented. They do not automatically merge API changes or publish npm packages. The scoped 0.2.0-rc.2 package is published on npm with verified public archive integrity. Required CI now includes a weekly dependency audit, and publication waits for public availability. Trusted-publisher validation, a backup maintainer and manual stable-release evidence remain outstanding.
 
 ## Milestone 1: native-verified core
 
