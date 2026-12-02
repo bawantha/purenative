@@ -1,6 +1,6 @@
 # Contributing
 
-This repository contains a release candidate. The npm package is unreleased, and package and project names remain provisional.
+PureNative is available as an early preview on [npm](https://www.npmjs.com/package/@bawantharajapaksha/purenative). The project name remains provisional.
 
 Follow the [accepted production direction and roadmap](docs/roadmap.md): preserve React Native semantics, React-managed state/lifecycle and typed native interoperability. Add features against documented use cases and the roadmap's acceptance criteria.
 
