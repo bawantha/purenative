@@ -1,8 +1,9 @@
 import { execFileSync } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { verifyArchive, verifyPublicationSource } from './release-policy.mjs';
+import { verifyRegistry } from './verify-registry.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const manifest = JSON.parse(await readFile(`${root}work/release/manifest.json`, 'utf8'));
@@ -23,4 +24,10 @@ const args = ['publish', tarball, '--ignore-scripts', '--access', 'public', '--t
 if (!publish) args.push('--dry-run');
 else if (process.env.GITHUB_ACTIONS === 'true') args.push('--provenance');
 execFileSync('npm', args, { cwd: root, stdio: 'inherit' });
-console.log(publish ? `Published ${manifest.package}@${manifest.version} to ${manifest.tag}.` : 'Dry run completed. Nothing was uploaded.');
+if (publish) {
+  console.log('npm accepted the upload. Waiting for public availability and archive verification…');
+  const result = await verifyRegistry(manifest);
+  await writeFile(`${root}work/release/registry-verification.json`, JSON.stringify(result, null, 2) + '\n');
+  if (result.prereleaseIsDefault) console.warn('npm also defaults latest to this initial prerelease; stable-release approval is still outstanding.');
+  console.log(`Published and verified ${manifest.package}@${manifest.version} on ${manifest.tag}.`);
+} else console.log('Dry run completed. Nothing was uploaded.');
