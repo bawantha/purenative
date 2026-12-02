@@ -3,7 +3,7 @@ import type { ReactElement } from 'react';
 import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context';
-import { Button } from 'purenative';
+import { Button } from '@bawantharajapaksha/purenative';
 import { TaskProvider, useTasks } from './context';
 import type { RootStack } from './navigation';
 import { AppTheme } from './theme';

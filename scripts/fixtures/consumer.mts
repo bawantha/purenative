@@ -1,4 +1,4 @@
-import { Column, Text, Button, toReact } from 'purenative';
+import { Column, Text, Button, toReact } from '@bawantharajapaksha/purenative';
 import type { ReactElement } from 'react';
 
 const tree: ReactElement = Column([

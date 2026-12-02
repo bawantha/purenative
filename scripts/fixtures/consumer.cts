@@ -1,4 +1,4 @@
-import { Box, Row, Text, Button } from 'purenative';
+import { Box, Row, Text, Button } from '@bawantharajapaksha/purenative';
 import type { ReactElement } from 'react';
 
 const tree: ReactElement = Box([

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactElement } from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Column, Native, Row, Scroll, Switch } from 'purenative';
+import { Column, Native, Row, Scroll, Switch } from '@bawantharajapaksha/purenative';
 import { useTasks } from '../context';
 import type { RootStack } from '../navigation';
 import { AppTheme } from '../theme';

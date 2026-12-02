@@ -13,4 +13,10 @@ Source is public at [bawantha/purenative](https://github.com/bawantha/purenative
 
 The workflow defaults to preparation only. Its upload job is restricted to main and the npm GitHub environment. Configure that environment's reviewers and npm's trusted-publisher association before uploading through CI. A first publication may need authenticated account bootstrap before registry-side trusted publishing can be configured.
 
+## Interactive approval recovery
+
+npm sign-in and npm's per-upload two-factor approval are separate operations. Keep the publish command running, open the fresh approval page promptly in a browser signed into the owning npm account, and complete its passkey challenge. Do not reuse links saved from an earlier command. A page saying "Invalid or Expired Token" cannot approve a later request.
+
+If approval fails, first check the registry for the exact version and compare its archive integrity with the release manifest. If it is absent, restart the guarded publish command from the recorded, clean source revision to generate a fresh approval request. An expired approval does not require changing the version. Never paste passwords, tokens, recovery codes or authentication codes into issues or chat.
+
 See [maintenance.md](maintenance.md) for operation and the exact division between dependency compatibility updates and upstream feature review. No upstream release silently changes PureNative's semantics.

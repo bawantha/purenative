@@ -68,7 +68,7 @@ Dependabot security updates and vulnerability alerts are enabled at repository l
 The repository's release workflow and reviewed `npm` environment are configured. The npm-side association needs an existing package, publisher access and two-factor authentication. Configure it when the next version is ready to publish:
 
 ```sh
-npm trust github purenative --repo bawantha/purenative --file release.yml --env npm --allow-publish
+npm trust github @bawantharajapaksha/purenative --repo bawantha/purenative --file release.yml --env npm --allow-publish
 ```
 
 A new association must complete its first successful publication within two days or it expires; see [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/). Create it alongside that release, then validate the actual CI publication. A dry run does not establish that the publisher works. The first package upload can use authenticated local publication; this repository does not claim a validated trusted publisher before that integration has actually published.

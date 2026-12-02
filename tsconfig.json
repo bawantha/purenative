@@ -22,7 +22,7 @@
       "vitest/globals"
     ],
     "paths": {
-      "purenative": [
+      "@bawantharajapaksha/purenative": [
         "./packages/core/src/index.ts"
       ]
     }

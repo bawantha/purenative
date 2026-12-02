@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import type { ComponentRef, ReactElement } from 'react';
 import { KeyboardAvoidingView, Platform, TextInput } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Column, Native, Scroll, TextField } from 'purenative';
+import { Column, Native, Scroll, TextField } from '@bawantharajapaksha/purenative';
 import { useTasks } from '../context';
 import type { RootStack } from '../navigation';
 import { AppTheme } from '../theme';

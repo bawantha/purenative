@@ -5,7 +5,7 @@ export default defineConfig({
   resolve: {
     alias: {
       'react-native': 'react-native-web',
-      purenative: fileURLToPath(new URL('./packages/core/src/index.ts', import.meta.url)),
+      '@bawantharajapaksha/purenative': fileURLToPath(new URL('./packages/core/src/index.ts', import.meta.url)),
     },
   },
   test: {

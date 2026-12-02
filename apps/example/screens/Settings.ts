@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Column, Image, Row, Scroll, Switch } from 'purenative';
+import { Column, Image, Row, Scroll, Switch } from '@bawantharajapaksha/purenative';
 import { useTasks } from '../context';
 import type { RootStack } from '../navigation';
 import { AppTheme } from '../theme';

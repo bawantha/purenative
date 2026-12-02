@@ -16,7 +16,7 @@ await rm(output, { recursive: true, force: true });
 await mkdir(`${output}/input`, { recursive: true });
 await mkdir(`${output}/stage`, { recursive: true });
 const pack = (cwd, args) => JSON.parse(execFileSync('npm', ['pack', '--json', '--ignore-scripts', ...args], { cwd, encoding: 'utf8' }))[0];
-const original = pack(root, ['--workspace=purenative', '--pack-destination', `${output}/input`]);
+const original = pack(root, ['--workspace=./packages/core', '--pack-destination', `${output}/input`]);
 execFileSync('tar', ['-xzf', `${output}/input/${original.filename}`, '-C', `${output}/stage`]);
 const stage = `${output}/stage/package`;
 const publicManifest = JSON.parse(await readFile(`${stage}/package.json`, 'utf8'));

@@ -1,4 +1,4 @@
-import { createTheme } from 'purenative';
+import { createTheme } from '@bawantharajapaksha/purenative';
 
 const light = {
   paper: '#F6F4EE', surface: '#FFFFFF', ink: '#18382E', muted: '#52675E',

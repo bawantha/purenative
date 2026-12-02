@@ -1,6 +1,6 @@
 {
-  "name": "purenative",
-  "version": "0.2.0-rc.1",
+  "name": "@bawantharajapaksha/purenative",
+  "version": "0.2.0-rc.2",
   "private": true,
   "description": "Native UI. Pure TypeScript. Zero JSX. An experimental immutable React Native DSL.",
   "license": "MIT",

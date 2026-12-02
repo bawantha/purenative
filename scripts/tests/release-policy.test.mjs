@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { releasePolicy, requiredManualChecks, verifyArchive, verifyPublicationSource } from '../release-policy.mjs';
 
 const sourceCommit = 'a'.repeat(40);
-const packageJson = { name: 'purenative', version: '0.2.0-rc.1', private: true };
+const packageJson = { name: '@bawantharajapaksha/purenative', version: '0.2.0-rc.2', private: true };
 const evidence = approved => ({ schemaVersion: 1, packageVersion: packageJson.version, status: 'release-candidate',
   manualChecks: Object.fromEntries(requiredManualChecks.map(name => [name, { approved, evidence: 'Recorded device and release acceptance evidence.' }])) });
 
@@ -28,14 +28,14 @@ test('stable publication fails closed for unapproved or accidentally deleted gat
 });
 
 test('readiness cannot be reused for a different version or nonprivate source package', () => {
-  assert.throws(() => releasePolicy({ ...packageJson, version: '0.2.0-rc.2' }, evidence(false)), /match the package version/);
+  assert.throws(() => releasePolicy({ ...packageJson, version: '0.2.0-rc.3' }, evidence(false)), /match the package version/);
   assert.throws(() => releasePolicy({ ...packageJson, private: false }, evidence(false)), /source package private/);
 });
 
 test('archive verification rejects changed bytes and a prerelease latest tag', () => {
   const archive = Buffer.from('example archive');
   const manifest = { schemaVersion: 1, package: packageJson.name, version: packageJson.version, status: 'release-candidate',
-    tag: 'next', filename: 'purenative-0.2.0-rc.1.tgz', sourceCommit, sourceDirty: false,
+    tag: 'next', filename: 'bawantharajapaksha-purenative-0.2.0-rc.2.tgz', sourceCommit, sourceDirty: false,
     integrity: `sha512-${createHash('sha512').update(archive).digest('base64')}` };
   verifyArchive(manifest, archive, packageJson, evidence(false));
   assert.throws(() => verifyArchive(manifest, Buffer.from('modified archive'), packageJson, evidence(false)), /archive changed/);

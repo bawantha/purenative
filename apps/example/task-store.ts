@@ -1,4 +1,4 @@
-import type { ThemeMode } from 'purenative';
+import type { ThemeMode } from '@bawantharajapaksha/purenative';
 
 export interface StorageDriver {
   getItem(key: string): Promise<string | null>;
