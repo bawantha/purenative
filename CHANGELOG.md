@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-rc.2
+
+- Changed the npm package and consumer imports to `@bawantharajapaksha/purenative` after npm rejected `purenative` as too similar to `pure-native`.
+- Updated workspace, isolated-consumer and release checks for scoped packages. The core runtime API is unchanged from rc.1.
+- Recorded the final rc.1 native validation and public GitHub prerelease; stable-release manual checks remain outstanding.
+
 ## 0.2.0-rc.1
 
 Release candidate on the `next` release track. Manual stable-release gates are recorded in `releases/readiness.json`.

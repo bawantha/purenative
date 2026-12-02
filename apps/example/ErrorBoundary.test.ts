@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import type { ReactElement } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import { Text } from 'purenative';
+import { Text } from '@bawantharajapaksha/purenative';
 import { AppErrorBoundary } from './ErrorBoundary';
 
 it('offers recovery after a render failure and remounts the recovered screen', () => {

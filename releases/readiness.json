@@ -1,11 +1,23 @@
 {
   "schemaVersion": 1,
-  "packageVersion": "0.2.0-rc.1",
+  "packageVersion": "0.2.0-rc.2",
   "status": "release-candidate",
   "manualChecks": {
-    "physicalIosAndAndroid": { "approved": false, "evidence": "Physical-device QA is still required before a stable release." },
-    "voiceOverAndTalkBack": { "approved": false, "evidence": "Manual assistive-technology validation is still required." },
-    "largeFontsAndRtl": { "approved": false, "evidence": "Native large-font and right-to-left checks are still required." },
-    "nameAndPackageOwnership": { "approved": false, "evidence": "Public npm lookup found no package, but registry ownership and project naming are not cleared." }
+    "physicalIosAndAndroid": {
+      "approved": false,
+      "evidence": "Physical-device QA is still required before a stable release."
+    },
+    "voiceOverAndTalkBack": {
+      "approved": false,
+      "evidence": "Manual assistive-technology validation is still required."
+    },
+    "largeFontsAndRtl": {
+      "approved": false,
+      "evidence": "Native large-font and right-to-left checks are still required."
+    },
+    "nameAndPackageOwnership": {
+      "approved": false,
+      "evidence": "npm rejected the unscoped name as too similar to pure-native. The candidate uses the owning account scope; registry publication and final project naming acceptance remain outstanding."
+    }
   }
 }

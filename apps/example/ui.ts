@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import type { ReactElement } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Box, Button, Modal, Row, Scroll, Text } from 'purenative';
+import { Box, Button, Modal, Row, Scroll, Text } from '@bawantharajapaksha/purenative';
 import { AppTheme } from './theme';
 
 export function useControls() {

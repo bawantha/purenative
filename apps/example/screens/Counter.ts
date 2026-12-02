@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactElement } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Box, Button, Column, Row, Text } from 'purenative';
+import { Box, Button, Column, Row, Text } from '@bawantharajapaksha/purenative';
 
 const colors = {
   paper: '#F6F4EE',

@@ -6,8 +6,19 @@
     "version": "0.2.0",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
-    "ios": { "supportsTablet": true, "bundleIdentifier": "com.bawantha.purenative.example", "buildNumber": "2" },
-    "android": { "package": "com.bawantha.purenative.example", "versionCode": 2 },
-    "web": { "bundler": "metro", "name": "PureNative Tasks", "output": "single" }
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bawantha.purenative.example",
+      "buildNumber": "3"
+    },
+    "android": {
+      "package": "com.bawantha.purenative.example",
+      "versionCode": 3
+    },
+    "web": {
+      "bundler": "metro",
+      "name": "PureNative Tasks",
+      "output": "single"
+    }
   }
 }

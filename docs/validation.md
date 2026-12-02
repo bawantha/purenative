@@ -1,6 +1,6 @@
-# Release-candidate validation — 1 December 2026
+# Release-candidate validation — 2 December 2026
 
-Candidate: **0.2.0-rc.1**. Local environment: macOS, Node 24.21.0 and npm 11.19.0. Expo 58.1, React Native 0.88.1, React 19.3.0 and TypeScript 6.0.3. See the lockfile and [compatibility.md](compatibility.md).
+Current candidate: **@bawantharajapaksha/purenative 0.2.0-rc.2**. This changes the npm identity and consumer imports after the unscoped registry name was rejected; the core runtime API is unchanged from rc.1. The scoped rc.2 package passed the local build, strict types, 36 unit/integration cases, 9 maintenance/release-policy cases, independent installed-package consumer and 10 browser cases. The native results below record rc.1 source `7a28026`; rc.2 must also pass its own CI before publication. Local environment: macOS, Node 24.21.0 and npm 11.19.0. Expo 58.1, React Native 0.88.1, React 19.3.0 and TypeScript 6.0.3. See the lockfile and [compatibility.md](compatibility.md).
 
 | Check | Most recent local result | Scope |
 | --- | --- | --- |
@@ -16,9 +16,9 @@ Candidate: **0.2.0-rc.1**. Local environment: macOS, Node 24.21.0 and npm 11.19.
 | Expo fingerprinting | Passed | Generated a valid Android project fingerprint after the dependency override |
 | Workflow syntax | Passed | actionlint 1.7.12; native and release execution evidence is separate |
 | Native Android release app | Passed locally | arm64 release APK built after native project regeneration, installed on the Pixel 10 emulator; shared flow including creation/status/deletion persistence across app restarts passed |
-| Native Android CI | Passed for runtime revision `5945187` | Linux x86_64 release APK and complete shared Maestro flow, including restart persistence; [run 46568493803](https://github.com/bawantha/purenative/actions/runs/46568493803) |
+| Native Android CI | Passed on release commit `7a28026` | Linux x86_64 release APK and full shared Maestro flow; [verified native matrix](https://github.com/bawantha/purenative/actions/runs/46769162865). The local arm64 preview also passed the complete flow |
 | Native iOS release application | Passed locally using the CI-built release app | iPhone 17 Pro simulator, iOS 26.5; full task, restart, theme and counter flow passed after matching the counter accessibility label |
-| Native iOS CI | Passed for runtime revision `5945187` | Release app on the iPhone simulator; exact text entry, task/status/deletion persistence, modal cancellation, saved appearance and counter assertions passed in [run 46568493803](https://github.com/bawantha/purenative/actions/runs/46568493803) |
+| Native iOS CI | Passed on release commit `7a28026` | iPhone 17 Pro / iOS 26.4 release app, including exact text entry, restart persistence, modals, saved appearance and the counter; [verified native matrix](https://github.com/bawantha/purenative/actions/runs/46769162865) |
 | Physical-device / VoiceOver / TalkBack / large-font / RTL acceptance | Outstanding | Versioned manual gates in `releases/readiness.json` |
 
 The Tasks story exercises real persisted data and native navigation: validate input → save locally → reload → open details → complete → cancel deletion → confirm deletion → reload again. Theme preferences survive reload. Invalid/future-schema data is not overwritten until the user explicitly resets it. Failed writes preserve the previous document, concurrent operations are serialized, and the writer respects the same task limit as the reader.
@@ -49,10 +49,10 @@ The initial MVP reported three moderate entries propagating one minimatch adviso
 
 ## Runtime revision and hosted checks
 
-The candidate runtime source is `59451873d73237dbcb7498507a39aba6ecdcb30d`. Its [web/package CI](https://github.com/bawantha/purenative/actions/runs/46568493845) passed. Its [native matrix](https://github.com/bawantha/purenative/actions/runs/46568493803) records the final Android/iOS results. Validation documentation may advance independently of that runtime revision.
+The release source is `7a28026182caceb0cefa7aab898aba6f7e79290c`, the merge of verified commit `502f7d12133bb2ad3a6081b82f3f74f79b467044`. Both commits have Git tree `f14166ce4634a63f0947c7f96319ae98951cdc77`. The [web/package CI](https://github.com/bawantha/purenative/actions/runs/46769163555) and [native matrix](https://github.com/bawantha/purenative/actions/runs/46769162865) passed on the release commit. Validation documentation may advance independently of the release revision.
 
 ## Publication and remaining scope
 
-Source is public on [GitHub](https://github.com/bawantha/purenative). The npm candidate was prepared and dry-run inspected. npm account authentication is now verified; no registry upload has occurred. Registry lookup did not find a public `purenative` package, but naming/ownership clearance is still outstanding.
+Source and the [0.2.0-rc.1 prerelease](https://github.com/bawantha/purenative/releases/tag/v0.2.0-rc.1) are public on GitHub. The release includes the installable package archive, source archive, integrity manifest, SHA-256 checksums, an arm64-v8a Android validation APK and an iOS simulator application. The package was prepared and dry-run inspected. npm account sign-in and two-factor authentication are verified; the fresh per-upload approval succeeded, then npm rejected `purenative` with E403 because it is too similar to the existing `pure-native` package. No npm package was uploaded. The next candidate uses the owning account scope `@bawantharajapaksha/purenative`; its registry upload and final project naming acceptance remain outstanding.
 
 Native bundle export, emulator/simulator interaction, physical-device QA and accessibility sign-off are distinct checks. Pending entries above must not be represented as passed. Stable publication is deliberately gated by `releases/readiness.json`.

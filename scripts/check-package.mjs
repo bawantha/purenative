@@ -12,7 +12,7 @@ assert.equal(manifest.peerDependencies['react-native'], '^0.88.0');
 assert.equal(manifest.dependencies, undefined, 'React and RN must remain external peers.');
 
 const output = execFileSync('npm', [
-  'pack', '--dry-run', '--json', '--ignore-scripts', '--workspace=purenative',
+  'pack', '--dry-run', '--json', '--ignore-scripts', '--workspace=./packages/core',
 ], { encoding: 'utf8' });
 const [tarball] = JSON.parse(output);
 const files = new Set(tarball.files.map(file => file.path));
@@ -28,8 +28,8 @@ assert.match(esm, /from ["']react-native["']/);
 assert.match(cjs, /require\(["']react["']\)/);
 assert.match(cjs, /require\(["']react-native["']\)/);
 const require = createRequire(import.meta.url);
-assert(require.resolve('purenative').endsWith('/dist/index.cjs'));
-assert(import.meta.resolve('purenative').endsWith('/dist/index.js'));
+assert(require.resolve(manifest.name).endsWith('/dist/index.cjs'));
+assert(import.meta.resolve(manifest.name).endsWith('/dist/index.js'));
 const exampleRequire = createRequire(new URL('../apps/example/package.json', import.meta.url));
 const libraryRequire = createRequire(new URL('../packages/core/package.json', import.meta.url));
 for (const peer of ['react', 'react-native']) {

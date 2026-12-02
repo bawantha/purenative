@@ -16,21 +16,21 @@ const directory = await mkdtemp(resolve(scratch, 'consumer-'));
 let passed = false;
 const run = (command, args, cwd = directory) => execFileSync(command, args, { cwd, stdio: 'inherit' });
 try {
-  const [packed] = JSON.parse(execFileSync('npm', [
-    'pack', '--workspace=purenative', '--ignore-scripts', '--json', '--pack-destination', directory,
-  ], { cwd: root, encoding: 'utf8' }));
   const core = JSON.parse(await readFile(`${root}packages/core/package.json`, 'utf8'));
+  const [packed] = JSON.parse(execFileSync('npm', [
+    'pack', '--workspace=./packages/core', '--ignore-scripts', '--json', '--pack-destination', directory,
+  ], { cwd: root, encoding: 'utf8' }));
   await writeFile(`${directory}/package.json`, JSON.stringify({
     name: 'purenative-independent-consumer', version: '1.0.0', private: true, type: 'module',
     dependencies: {
-      purenative: `file:./${packed.filename}`, react: '19.3.0', 'react-dom': '19.3.0',
+      [core.name]: `file:./${packed.filename}`, react: '19.3.0', 'react-dom': '19.3.0',
       'react-native': '0.88.1', 'react-native-web': '0.21.4', '@types/react': '19.3.3',
     },
   }));
   run('npm', ['install', '--workspaces=false', '--ignore-scripts', '--prefer-offline', '--no-audit', '--no-fund']);
   const require = createRequire(`${directory}/package.json`);
-  const resolved = await realpath(require.resolve('purenative'));
-  assert(resolved.startsWith(`${directory}/node_modules/purenative/`), 'Consumer must use the packed package, not the workspace.');
+  const resolved = await realpath(require.resolve(core.name));
+  assert(resolved.startsWith(`${directory}/node_modules/${core.name}/`), 'Consumer must use the packed package, not the workspace.');
   await cp(`${root}scripts/fixtures/consumer.mts`, `${directory}/consumer.mts`);
   await cp(`${root}scripts/fixtures/consumer.cts`, `${directory}/consumer.cts`);
   run(process.execPath, [
@@ -41,7 +41,7 @@ try {
   await writeFile(`${directory}/runtime.ts`, `
     import {createElement,useState} from 'react';
     import {createRoot} from 'react-dom/client';
-    import {Column,Text,Button,TextField,Scroll,createTheme,Native} from 'purenative';
+    import {Column,Text,Button,TextField,Scroll,createTheme,Native} from '${core.name}';
     const Theme=createTheme({light:{ink:'black'},dark:{ink:'white'}});
     function App(){const [count,setCount]=useState(0);return Column([
       Text('Packed: '+count),Button('Increase',()=>setCount(value=>value+1)),
