@@ -35,7 +35,7 @@
     "native:ios": "node scripts/prepare-native.mjs ios && npm run ios --workspace=@purenative/example -- --configuration Release --no-bundler"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^24.0.0",
